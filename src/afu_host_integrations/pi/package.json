@@ -1,0 +1,38 @@
+{
+  "name": "afu-context-compact-pi",
+  "version": "0.1.0-dev.0",
+  "description": "Native Pi extension for afu_context Compact",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.js.map",
+    "dist/index.d.ts",
+    "dist/index.d.ts.map",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import ../../../scripts/test-isolated-state.mjs --test dist/**/*.test.js"
+  },
+  "dependencies": {
+    "afu-context-compact-runtime-client": "0.1.0-dev.0"
+  },
+  "pi": {
+    "extensions": [
+      "./dist/index.js"
+    ]
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,13 @@
+- id: compaction-basic
+  name: '@deepseek-ai/dsh-compaction-basic'
+  disabled: true
+- insert:
+    - id: afu-plugin-compaction
+      name: ./provider.mjs
+      disabled: !!js "get('profileContext').startedBundles.some(b => b.startsWith('afu-context-profile-') || b === '@deepseek-ai/dsh-web-app')"
+    - id: afu-plugin-presets
+      name: ./presets.mjs
+      disabled: !!js "get('profileContext').startedBundles.some(b => b.startsWith('afu-context-profile-'))"
+    - id: afu-plugin-commands
+      name: ./commands.mjs
+      disabled: !!js "get('profileContext').startedBundles.some(b => b.startsWith('afu-context-profile-') || b === '@deepseek-ai/dsh-web-app')"

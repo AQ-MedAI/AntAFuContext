@@ -1,0 +1,31 @@
+{
+  "name": "afu-context-host-integrations",
+  "version": "0.1.0-beta",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "src/afu_host_integrations/pi",
+    "src/afu_host_integrations/dsh",
+    "src/afu_host_integrations/shared/runtime-client"
+  ],
+  "scripts": {
+    "build": "npm run build -w afu-context-compact-runtime-client && npm run build -w afu-context-compact-pi && npm run build -w afu-context-compact-dsh",
+    "test": "npm run build && npm run test --workspaces --if-present && node --import ./scripts/test-isolated-state.mjs --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "typescript": "5.9.3",
+    "@earendil-works/pi-coding-agent": "0.84.4"
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-agent": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-compaction": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-compaction-basic": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.1",
+    "@deepseek-ai/cordis-plugin-include": "1.1.0",
+    "js-yaml": "4.3.2",
+    "@deepseek-ai/cordis-plugin-loader": "1.1.0"
+  }
+}

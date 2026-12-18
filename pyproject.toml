@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "afu-context-local"
+version = "0.1.0b0"
+description = "Local asynchronous context compression for Claude Code, Codex, Pi and DSH"
+readme = "packaging/README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.10,<3",
+    "tiktoken>=0.12,<0.13",
+    "aiohttp>=3.12.14,<4",
+    # SOCKS5 proxies (macOS System Settings may publish only SOCKS).
+    "aiohttp-socks>=0.10,<0.11",
+    "tomlkit>=0.13,<1",
+    "truststore>=0.10.4,<0.11",
+    # Codex compresses request bodies with zstd (stdlib from Python 3.14).
+    "backports.zstd>=1.0,<2; python_version < '3.14'",
+]
+
+[project.scripts]
+afu = "afu_context.local_cli:main"
+afu-context = "afu_context.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8.3,<9", "pytest-asyncio>=0.25,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/afu_context", "src/afu_context_core", "src/afu_context_compact", "src/afu_protocol_adapters", "src/afu_context_compact_adapters", "src/afu_host_integrations"]
+
+# JavaScript host packages are shipped separately by build_distribution.py.
+exclude = ["src/afu_host_integrations/pi/**", "src/afu_host_integrations/dsh/**", "src/afu_host_integrations/shared/runtime-client/**"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

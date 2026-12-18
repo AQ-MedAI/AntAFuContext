@@ -1,0 +1,16 @@
+{
+  "name": "afu-dsh-runtime",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-agent": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-compaction": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-compaction-basic": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.1",
+    "@deepseek-ai/cordis-plugin-include": "1.1.0",
+    "js-yaml": "4.3.2",
+    "@deepseek-ai/cordis-plugin-loader": "1.1.0"
+  }
+}

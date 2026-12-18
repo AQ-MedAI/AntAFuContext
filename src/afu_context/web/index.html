@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AFuContext</title><link rel="icon" type="image/png" href="/logo.png"><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head><body>
+<aside class="sidebar">
+ <div class="brand"><img class="logo" src="/logo.png" alt="" width="34" height="34"><div class="brand-text">AFuContext</div></div>
+ <nav class="page-nav" data-i18n-aria="nav.label"><a href="?view=overview" data-view="overview" data-i18n="nav.overview"></a><a href="?view=status" data-view="status" data-i18n="nav.status"></a></nav>
+ <div class="prefs">
+  <div class="segmented" role="group" data-i18n-aria="pref.theme"><button type="button" data-theme-choice="light" data-i18n="theme.light"></button><button type="button" data-theme-choice="dark" data-i18n="theme.dark"></button><button type="button" data-theme-choice="system" data-i18n="theme.system"></button></div>
+  <div class="segmented" role="group" data-i18n-aria="pref.lang"><button type="button" data-lang-choice="zh" lang="zh-CN">中文</button><button type="button" data-lang-choice="en" lang="en">EN</button></div>
+ </div>
+ <div class="local"><strong data-i18n="local.title"></strong><span data-i18n="local.body"></span></div>
+</aside>
+<main>
+ <header class="intro"><div><h1 id="page-title"></h1><p id="notice" role="status" data-i18n="notice.loading"></p></div><button id="refresh" class="primary" data-i18n="refresh"></button></header>
+ <section class="panel" id="access" hidden><h2 data-i18n="access.title"></h2><p><span data-i18n="access.run"></span> <code>afuctx dashboard</code><span data-i18n="access.body"></span></p><form id="access-form"><label for="access-token" data-i18n="access.label"></label><div class="field-row"><input id="access-token" type="password" autocomplete="off" required><button type="submit" class="primary" data-i18n="access.submit"></button></div></form><p id="access-error" role="alert"></p></section>
+ <div id="overview" hidden>
+  <div class="toolbar"><p class="lead" data-i18n="lead"></p><div class="toolbar-filters"><label class="field"><span data-i18n="filter.range"></span><select id="range"><option value="all" data-i18n="range.all"></option><option value="today" data-i18n="range.today"></option><option value="7" data-i18n="range.7"></option></select></label><label class="field"><span data-i18n="filter.host"></span><select id="host"><option value="" data-i18n="host.all"></option><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="pi">Pi</option><option value="dsh">DSH</option></select></label></div></div>
+  <section id="hero" class="cards cards-hero"></section>
+  <section id="stats" class="cards cards-stats"></section>
+  <section class="panel"><div class="section-title"><h2 data-i18n="sessions.title"></h2></div><p class="muted" data-i18n="sessions.hint"></p><div id="sessions"></div></section>
+  <section class="panel" id="background-panel" hidden><div class="section-title"><h2 data-i18n="background.title"></h2></div><p class="muted" data-i18n="background.hint"></p><div id="background-tasks"></div></section>
+ </div>
+ <section class="panel" id="detail" hidden><a class="back-link" href="?view=overview" data-i18n="detail.back"></a><h2 id="detail-title" data-i18n="detail.placeholder"></h2><p id="detail-id" class="muted"></p><div id="detail-progress" class="detail-progress"></div><div id="metrics"></div><div id="segments" class="block" hidden></div><div id="context-chart" class="block"></div><div id="compactions" class="block"></div><div id="economics" class="block"></div><div id="cache-trends" class="block"></div><details class="block"><summary data-i18n="detail.raw"></summary><div id="timeline"></div></details></section>
+ <div id="status" hidden>
+  <section class="panel"><div class="section-title"><h2 data-i18n="status.installs"></h2><span id="version"></span></div><div id="installs" class="install-grid"></div><details><summary data-i18n="status.runtimes"></summary><div id="runtimes"></div></details></section>
+  <section class="panel"><div class="section-title"><h2 data-i18n="status.issues"></h2><div class="section-actions"><label class="field"><span data-i18n="filter.severity"></span><select id="severity"><option value="" data-i18n="sev.all"></option><option value="error" data-i18n="sev.error"></option><option value="unknown" data-i18n="sev.unknown"></option><option value="info" data-i18n="sev.info"></option></select></label><button id="copy-status" type="button" data-i18n="status.copy"></button></div></div><p class="muted" data-i18n="status.hint"></p><div id="issue-list"></div></section>
+ </div>
+ <footer><span data-i18n="footer"></span><span id="source"></span></footer>
+</main></body></html>

@@ -1,0 +1,46 @@
+{
+  "name": "afu-context-compact-dsh",
+  "version": "0.1.0-dev.0",
+  "description": "Native DeepSeek Harness ctx.compaction provider for afu_context Compact",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./commands": {
+      "types": "./dist/commands.d.ts",
+      "import": "./dist/commands.js"
+    }
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.js.map",
+    "dist/index.d.ts",
+    "dist/index.d.ts.map",
+    "README.md",
+    "dist/commands.js",
+    "dist/commands.d.ts"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import ../../../scripts/test-isolated-state.mjs --test dist/**/*.test.js"
+  },
+  "dependencies": {
+    "afu-context-compact-runtime-client": "0.1.0-dev.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/dsh-agent": "^0.2.2-rc.1",
+    "@deepseek-ai/dsh-compaction": "^0.2.2-rc.1",
+    "@deepseek-ai/dsh-compaction-basic": "^0.2.2-rc.1",
+    "@deepseek-ai/dsh-llm": "^0.2.2-rc.1"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "license": "Apache-2.0"
+}

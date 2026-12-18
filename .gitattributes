@@ -1,0 +1,2 @@
+# Generated third-party vocabulary: preserve bytes and avoid a 150k-line diff.
+src/afu_context_compact/qwen.tiktoken binary linguist-generated=true

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="760" height="220" preserveAspectRatio="xMinYMin meet" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="760" height="220"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-220)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="760" height="220" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="109" y="197" width="16" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #C3D9EE; fill-rule: evenodd;"/>
+			<text x="132" y="197" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,394) scale(1,-1)">Native</text>
+			<rect x="201" y="197" width="16" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: #326DA2; fill-rule: evenodd;"/>
+			<text x="224" y="197" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,394) scale(1,-1)">启用 AFU 插件</text>
+			<g transform="">
+				<path d="M 109,25 L 109,180 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 217.181818,25 L 217.181818,180 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 325.363636,25 L 325.363636,180 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 433.545455,25 L 433.545455,180 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 541.727273,25 L 541.727273,180 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 649.909091,25 L 649.909091,180 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<g transform="">
+					<rect x="109.0" y="28.875" width="432.72727272727275" height="15.5" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0; fill: #C3D9EE; fill-rule: evenodd;"/>
+					<rect x="109.0" y="67.625" width="465.18181818181824" height="15.5" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0; fill: #C3D9EE; fill-rule: evenodd;"/>
+					<rect x="109.0" y="106.375" width="378.6363636363636" height="15.5" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0; fill: #C3D9EE; fill-rule: evenodd;"/>
+					<rect x="109.0" y="145.125" width="324.54545454545456" height="15.5" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0; fill: #C3D9EE; fill-rule: evenodd;"/>
+					<rect x="109.0" y="44.375" width="497.6363636363636" height="15.5" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0; fill: #326DA2; fill-rule: evenodd;"/>
+					<rect x="109.0" y="83.125" width="476.0" height="15.5" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0; fill: #326DA2; fill-rule: evenodd;"/>
+					<rect x="109.0" y="121.875" width="378.6363636363636" height="15.5" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0; fill: #326DA2; fill-rule: evenodd;"/>
+					<rect x="109.0" y="160.625" width="302.90909090909093" height="15.5" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0; fill: #326DA2; fill-rule: evenodd;"/>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,546.727273,36.625)">
+							<text x="0.0" y="-4.4" style="font-family: Arial, sans-serif; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">40%</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,579.181818,75.375)">
+							<text x="0.0" y="-4.4" style="font-family: Arial, sans-serif; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">43%</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,492.636364,114.125)">
+							<text x="0.0" y="-4.4" style="font-family: Arial, sans-serif; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">35%</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,438.545455,152.875)">
+							<text x="0.0" y="-4.4" style="font-family: Arial, sans-serif; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">30%</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,611.636364,52.125)">
+							<text x="0.0" y="-4.4" style="font-family: Arial, sans-serif; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">46%</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,590,90.875)">
+							<text x="0.0" y="-4.4" style="font-family: Arial, sans-serif; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">44%</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,492.636364,129.625)">
+							<text x="0.0" y="-4.4" style="font-family: Arial, sans-serif; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">35%</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,416.909091,168.375)">
+							<text x="0.0" y="-4.4" style="font-family: Arial, sans-serif; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">28%</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 109,25 L 109,180 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 109,25 L 104,25 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 109,63.75 L 104,63.75 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 109,102.5 L 104,102.5 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 109,141.25 L 104,141.25 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 109,180 L 104,180 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,103,44.375)">
+							<text x="-8" text-anchor="end" y="-5.2" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-10) scale(1,-1)">Claude Code</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,103,83.125)">
+							<text x="-8" text-anchor="end" y="-5.2" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-10) scale(1,-1)">Codex</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,103,121.875)">
+							<text x="-8" text-anchor="end" y="-5.2" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-10) scale(1,-1)">Pi</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,103,160.625)">
+							<text x="-8" text-anchor="end" y="-5.2" style="font-family: Arial, sans-serif; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-10) scale(1,-1)">DSH</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 109,25 L 704,25 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 109,25 L 109,20 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 217.181818,25 L 217.181818,20 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 325.363636,25 L 325.363636,20 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 433.545455,25 L 433.545455,20 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 541.727273,25 L 541.727273,20 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 649.909091,25 L 649.909091,20 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,109,20)">
+							<text x="0" text-anchor="middle" y="-10.0" style="font-family: Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">0%</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,217.181818,20)">
+							<text x="0" text-anchor="middle" y="-10.0" style="font-family: Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">10%</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,325.363636,20)">
+							<text x="0" text-anchor="middle" y="-10.0" style="font-family: Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">20%</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,433.545455,20)">
+							<text x="0" text-anchor="middle" y="-10.0" style="font-family: Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">30%</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,541.727273,20)">
+							<text x="0" text-anchor="middle" y="-10.0" style="font-family: Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">40%</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,649.909091,20)">
+							<text x="0" text-anchor="middle" y="-10.0" style="font-family: Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">50%</text>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

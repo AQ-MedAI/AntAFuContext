@@ -1,0 +1,44 @@
+{
+  "name": "afu-context-compact-runtime-client",
+  "version": "0.1.0-dev.0",
+  "description": "Persistent worker client for the afu_context Compact adapters",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.js.map",
+    "dist/index.d.ts",
+    "dist/index.d.ts.map",
+    "dist/protocol.js",
+    "dist/protocol.js.map",
+    "dist/protocol.d.ts",
+    "dist/protocol.d.ts.map",
+    "README.md",
+    "dist/host-worker.js",
+    "dist/host-worker.js.map",
+    "dist/host-worker.d.ts",
+    "dist/host-worker.d.ts.map",
+    "dist/telemetry.js",
+    "dist/telemetry.d.ts",
+    "dist/prefix.js",
+    "dist/prefix.d.ts",
+    "dist/commands.js",
+    "dist/commands.d.ts"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import ../../../../scripts/test-isolated-state.mjs --test dist/**/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "license": "Apache-2.0"
+}
