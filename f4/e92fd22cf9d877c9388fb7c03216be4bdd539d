@@ -1,0 +1,65 @@
+README.md
+  s_cc2bf8551d9c61::t_e7990204591982 1,8,14,20,35,39,65-71,91,101-102,131
+README.zh-CN.md
+  s_cc2bf8551d9c61::t_0288f0fc175248 1,8,14,20,35,39,65-71,91,101-102,131
+docs/install-notes.md
+  s_cc2bf8551d9c61::t_62959fdac15525 21,33-34
+docs/install-notes.zh-CN.md
+  s_cc2bf8551d9c61::t_67920be15c265c 21,33-34
+docs/windows-native-claude.md
+  s_cc2bf8551d9c61::t_f6ab3ea9b9f103 3
+package-lock.json
+  s_cc2bf8551d9c61::t_5bfad3f174c93d 3,9
+package.json
+  s_cc2bf8551d9c61::t_e3626ff225a110 3
+packaging/README.md
+  s_cc2bf8551d9c61::t_ba433223164f17 1,3,19,25-31,37,43,45,53,55,125,129,152,154
+packaging/README.zh-CN.md
+  s_cc2bf8551d9c61::t_34963b4c8720f6 1,3,19,25-31,37,43,45,53,55,125,129,152,154
+packaging/afu.mjs
+  s_cc2bf8551d9c61::t_15d92ede811acc 19,86-87
+packaging/dsh-plugin/provider.mjs
+  s_cc2bf8551d9c61::t_c8672cba44e2f4 27,30
+pyproject.toml
+  s_cc2bf8551d9c61::t_3be1c64c46bd1f 7
+scripts/build_distribution.py
+  s_cc2bf8551d9c61::t_703f74575761ef 36,141
+scripts/build_dsh_plugin.py
+  s_cc2bf8551d9c61::t_7d4910acc2a592 15,29
+src/afu_context/diagnostics.py
+  s_cc2bf8551d9c61::t_2f924375c923ae 115,137
+src/afu_context/local_cli.py
+  s_cc2bf8551d9c61::t_71db78b178ef91 309
+src/afu_context/management.py
+  s_cc2bf8551d9c61::t_b3288730440c39 201-206,273,288
+src/afu_context/native_install.py
+  s_cc2bf8551d9c61::t_62161fddb96fd9 211-216,330,339
+src/afu_context/web/app.js
+  s_cc2bf8551d9c61::t_a199ed5d794572 328
+src/afu_context/web/i18n.mjs
+  s_cc2bf8551d9c61::t_0244aafb15776a 22,137
+src/afu_context/web/index.html
+  s_cc2bf8551d9c61::t_b05e6456d050c4 1,3
+tests/test_economics.py
+  s_cc2bf8551d9c61::t_4cb071fc6cc8d5 66
+tests/test_startup_and_status.py
+  s_cc2bf8551d9c61::t_52e3ac35f16762 512-519,521-525,538-560
+uv.lock
+  s_cc2bf8551d9c61::t_ae1384aaade283 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "f4e92fd22cf9d877c9388fb7c03216be4bdd539d",
+  "prompts": {},
+  "sessions": {
+    "s_cc2bf8551d9c61": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "cdd1e0aa-7718-4151-8dd2-31335eee6182",
+        "model": "antchat/GLM-5.3"
+      },
+      "human_author": "玄琛 <xuanchen.yt@alibaba-inc.com>"
+    }
+  }
+}
