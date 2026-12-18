@@ -1,0 +1,563 @@
+.gitattributes
+  s_cc2bf8551d9c61::t_2d6b131601967e 1-2
+.gitignore
+  s_cc2bf8551d9c61::t_d72be62ac3237b 1-44
+.npmrc
+  s_cc2bf8551d9c61::t_32a4d3180c9fb9 1
+LEGAL.md
+  s_cc2bf8551d9c61::t_63adfe8e4a0517 1-7
+LICENSE
+  s_cc2bf8551d9c61::t_627fb04730888a 1-201
+README.md
+  s_cc2bf8551d9c61::t_2b8f1a7c3a55ef 1-191
+README.zh-CN.md
+  s_cc2bf8551d9c61::t_ac1d3fc0572d44 1-191
+docs/architecture.md
+  s_cc2bf8551d9c61::t_16d99c14c8f131 1-69
+docs/assets/benchmark-effect.en.svg
+  s_cc2bf8551d9c61::t_13a4bdd7253933 1-31
+docs/assets/benchmark-effect.svg
+  s_cc2bf8551d9c61::t_a25b6f10dc6092 1-31
+docs/assets/longmemeval-m-accuracy.en.svg
+  s_cc2bf8551d9c61::t_2fb2d74564a5da 1-32
+docs/assets/longmemeval-m-accuracy.svg
+  s_cc2bf8551d9c61::t_452bb3b8c7f869 1-32
+docs/assets/longmemeval-m-token-efficiency.en.svg
+  s_cc2bf8551d9c61::t_65d7c1a3e88c9f 1-30
+docs/assets/longmemeval-m-token-efficiency.svg
+  s_cc2bf8551d9c61::t_2c10f3a6871bab 1-30
+docs/assets/longmemeval-native-afu-accuracy.en.svg
+  s_cc2bf8551d9c61::t_0cc0dc2b4772c5 1-123
+docs/assets/longmemeval-native-afu-accuracy.svg
+  s_cc2bf8551d9c61::t_f3b4ae2bfed088 1-123
+docs/assets/longmemeval-native-afu-tokens.en.svg
+  s_cc2bf8551d9c61::t_4df119d3fee49c 1-118
+docs/assets/longmemeval-native-afu-tokens.svg
+  s_cc2bf8551d9c61::t_abf6b0da6c82b6 1-118
+docs/assets/token-efficiency-multiple.en.svg
+  s_cc2bf8551d9c61::t_64a03c21fb991a 1-31
+docs/assets/token-efficiency-multiple.svg
+  s_cc2bf8551d9c61::t_7838b70f763b64 1-31
+docs/compression-prompt.md
+  s_cc2bf8551d9c61::t_995716a4ac123e 1-28
+docs/host-model-follow.md
+  s_cc2bf8551d9c61::t_49fcf36d780f42 1-9
+docs/install-notes.md
+  s_cc2bf8551d9c61::t_92a7c0faa3f45b 1-46
+docs/install-notes.zh-CN.md
+  s_cc2bf8551d9c61::t_983e9b33c58572 1-46
+docs/local-dashboard.md
+  s_cc2bf8551d9c61::t_a266d8563a90ec 1-124
+docs/local-dashboard.zh-CN.md
+  s_cc2bf8551d9c61::t_dd2665d5ade266 1-85
+docs/longmemeval-m.en.md
+  s_cc2bf8551d9c61::t_9f7a4dd0ba54a7 1-17
+docs/longmemeval-m.md
+  s_cc2bf8551d9c61::t_938a1f197fcfa4 1-17
+docs/source-layout.md
+  s_cc2bf8551d9c61::t_dbf003a900a8bf 1-38
+docs/validation.md
+  s_cc2bf8551d9c61::t_02c78278e0a0ea 1-7
+docs/windows-native-claude.md
+  s_cc2bf8551d9c61::t_ae2e169794d4a7 1-5
+install.ps1
+  s_cc2bf8551d9c61::t_bd040ed76a6684 1-12
+install.sh
+  s_cc2bf8551d9c61::t_9d95672aaa7820 1-5
+package-lock.json
+  s_cc2bf8551d9c61::t_3c9649d762c503 1-2412
+package.json
+  s_cc2bf8551d9c61::t_e679224cdfa562 1-31
+packaging/README.md
+  s_cc2bf8551d9c61::t_c7b2a1e5073627 1-179
+packaging/README.zh-CN.md
+  s_cc2bf8551d9c61::t_63dc1088b40d7b 1-179
+packaging/afu.mjs
+  s_cc2bf8551d9c61::t_c33a4864b33a6f 1-133
+packaging/cache-lease.mjs
+  s_cc2bf8551d9c61::t_97109785a721a4 1-16
+packaging/dsh-plugin/commands.mjs
+  s_cc2bf8551d9c61::t_a048eb7b0ad7d6 1-13
+packaging/dsh-plugin/cordis.patch.yml
+  s_cc2bf8551d9c61::t_6bc1adfe13606b 1-13
+packaging/dsh-plugin/presets.mjs
+  s_cc2bf8551d9c61::t_44de15e6a8a857 1-28
+packaging/dsh-plugin/provider.mjs
+  s_cc2bf8551d9c61::t_8f75826b535777 1-36
+packaging/host-autoload.py
+  s_cc2bf8551d9c61::t_281078359d3708 1-563
+packaging/install-guide.mjs
+  s_cc2bf8551d9c61::t_7405883b869f59 1-56
+packaging/install-process.mjs
+  s_cc2bf8551d9c61::t_84b1ee5d2971eb 1-19
+packaging/locks/dsh/package-lock.json
+  s_cc2bf8551d9c61::t_012ca576d686b9 1-425
+packaging/locks/dsh/package.json
+  s_cc2bf8551d9c61::t_c58e600eab76a7 1-16
+packaging/locks/pi/package-lock.json
+  s_cc2bf8551d9c61::t_070a74cb35afe6 1-1789
+packaging/locks/pi/package.json
+  s_cc2bf8551d9c61::t_f9f31fc9efce6b 1-9
+packaging/platform.mjs
+  s_cc2bf8551d9c61::t_37779170317fe9 1-74
+packaging/prebuilt.mjs
+  s_cc2bf8551d9c61::t_ea345d01dcc6f0 1-64
+packaging/runtime.mjs
+  s_cc2bf8551d9c61::t_d0e1f1a445cc81 1-115
+pyproject.toml
+  s_cc2bf8551d9c61::t_9a548c0efaf368 1-39
+requirements.lock
+  s_cc2bf8551d9c61::t_e90e3af9874fc9 1-61
+scripts/accept_windows.ps1
+  s_cc2bf8551d9c61::t_2e874b26fa24e1 1-36
+scripts/afu_check.py
+  s_cc2bf8551d9c61::t_5476bc58edf44d 1-256
+scripts/audit_distribution.py
+  s_cc2bf8551d9c61::t_d634198349c77c 1-49
+scripts/audit_platform_pack.py
+  s_cc2bf8551d9c61::t_e3c1021e145de6 1-32
+scripts/build_autoload_release.py
+  s_cc2bf8551d9c61::t_54cd867c2f1888 1-58
+scripts/build_distribution.py
+  s_cc2bf8551d9c61::t_8853d05488213a 1-186
+scripts/build_dsh_plugin.py
+  s_cc2bf8551d9c61::t_80c0c814799e34 1-40
+scripts/build_platform_pack.py
+  s_cc2bf8551d9c61::t_42bafbd6b57a71 1-49
+scripts/check_platform_release.py
+  s_cc2bf8551d9c61::t_04df6e039b91dc 1-16
+scripts/contract-pi.mjs
+  s_cc2bf8551d9c61::t_9ecf5867b0c681 1-116
+scripts/dashboard_demo_state.py
+  s_cc2bf8551d9c61::t_deaddb2bb8ea94 1-79
+scripts/dsh-overlay.mjs
+  s_cc2bf8551d9c61::t_b644dd2e027ed6 1-116
+scripts/dsh-presets.mjs
+  s_cc2bf8551d9c61::t_ddd6152ed1abd9 1-49
+scripts/dsh-web-probe.mjs
+  s_cc2bf8551d9c61::t_037ad747729fd4 1-14
+scripts/install.py
+  s_cc2bf8551d9c61::t_2a64d1d19db473 1-178
+scripts/replay_codex_matching.py
+  s_cc2bf8551d9c61::t_f76243417ce0cd 1-70
+scripts/replay_session.py
+  s_cc2bf8551d9c61::t_ed9b74b1ad5812 1-196
+scripts/smoke_distribution.py
+  s_cc2bf8551d9c61::t_a77fc01d0717ab 1-140
+scripts/smoke_dsh.py
+  s_cc2bf8551d9c61::t_6e5243c0823980 1-154
+scripts/smoke_host_model_switch.py
+  s_cc2bf8551d9c61::t_e9f8d0c4364c03 1-122
+scripts/smoke_native_clients.py
+  s_cc2bf8551d9c61::t_d6dfdac934aa24 1-232
+scripts/smoke_native_install.py
+  s_cc2bf8551d9c61::t_90050c53ae7edf 1-403
+scripts/smoke_oneclick.py
+  s_cc2bf8551d9c61::t_adb27a9819ec07 1-24
+scripts/smoke_pi.py
+  s_cc2bf8551d9c61::t_4f8b4bba64dcf1 1-171
+scripts/test-isolated-state.mjs
+  s_cc2bf8551d9c61::t_a669a5159db149 1-6
+scripts/uninstall.py
+  s_cc2bf8551d9c61::t_f2f473b97e7089 1-29
+scripts/verification_history.py
+  s_cc2bf8551d9c61::t_2d826aa2982516 1-165
+src/afu_context/__init__.py
+  s_cc2bf8551d9c61::t_3588353fb18097 1-103
+src/afu_context/__main__.py
+  s_cc2bf8551d9c61::t_9ce0f782a929ac 1-5
+src/afu_context/bundle.py
+  s_cc2bf8551d9c61::t_e72f24b4cc0054 1-53
+src/afu_context/cli.py
+  s_cc2bf8551d9c61::t_5e3812cc24d912 1-148
+src/afu_context/codex_config.py
+  s_cc2bf8551d9c61::t_ec8cbe6384243e 1-280
+src/afu_context/codex_sessions.py
+  s_cc2bf8551d9c61::t_ad55b5f785765e 1-141
+src/afu_context/codex_trust.py
+  s_cc2bf8551d9c61::t_bbd2e9ee4b56c9 1-230
+src/afu_context/compact.py
+  s_cc2bf8551d9c61::t_3e2dc3fe2e34db 1-196
+src/afu_context/dashboard.py
+  s_cc2bf8551d9c61::t_0f6cb28459f11c 1-367
+src/afu_context/diagnostics.py
+  s_cc2bf8551d9c61::t_61fe08fde3eaf2 1-586
+src/afu_context/doctor.py
+  s_cc2bf8551d9c61::t_0be5f5a9bbadd4 1-264
+src/afu_context/dsh_web.py
+  s_cc2bf8551d9c61::t_3e6475666b8e93 1-42
+src/afu_context/economics.py
+  s_cc2bf8551d9c61::t_767ac58b8ce3f8 1-95
+src/afu_context/garbage_collect.py
+  s_cc2bf8551d9c61::t_ded030a842bed3 1-248
+src/afu_context/host_command.py
+  s_cc2bf8551d9c61::t_ca2a6a41d096f2 1-33
+src/afu_context/lifecycle.py
+  s_cc2bf8551d9c61::t_18ac9f516d2c07 1-152
+src/afu_context/local_cli.py
+  s_cc2bf8551d9c61::t_fc5df4018b19b7 1-447
+src/afu_context/local_proxy.py
+  s_cc2bf8551d9c61::t_9c77c911af7137 1-2581
+src/afu_context/local_worker.py
+  s_cc2bf8551d9c61::t_0ed448a0115956 1-67
+src/afu_context/management.py
+  s_cc2bf8551d9c61::t_2775b9b035650b 1-942
+src/afu_context/management_errors.py
+  s_cc2bf8551d9c61::t_bdbb7a7c4adbbd 1-36
+src/afu_context/model_window.py
+  s_cc2bf8551d9c61::t_e3f40319891ff3 1-198
+src/afu_context/native_install.py
+  s_cc2bf8551d9c61::t_c929d4b1f0d469 1-1586
+src/afu_context/native_service.py
+  s_cc2bf8551d9c61::t_b49462c5bb1f1f 1-172
+src/afu_context/network_route.py
+  s_cc2bf8551d9c61::t_662420f06dc085 1-237
+src/afu_context/observability.py
+  s_cc2bf8551d9c61::t_6fc9fe119b869a 1-187
+src/afu_context/platform_runtime.py
+  s_cc2bf8551d9c61::t_d413350cfcc5a4 1-266
+src/afu_context/py.typed
+  s_cc2bf8551d9c61::t_08608fd0459701 1
+src/afu_context/ready_cache.py
+  s_cc2bf8551d9c61::t_1db8a771048180 1-157
+src/afu_context/session_titles.py
+  s_cc2bf8551d9c61::t_4c21b0502cf458 1-612
+src/afu_context/statusline.py
+  s_cc2bf8551d9c61::t_0ffba1ff21b2ef 1-133
+src/afu_context/upgrade_transaction.py
+  s_cc2bf8551d9c61::t_b7496371f9fc0d 1-164
+src/afu_context/web/app.js
+  s_cc2bf8551d9c61::t_a947517d1d8880 1-369
+src/afu_context/web/i18n.mjs
+  s_cc2bf8551d9c61::t_fdc9e1ecb692cc 1-252
+src/afu_context/web/index.html
+  s_cc2bf8551d9c61::t_b84f7aa3fad4d5 1-27
+src/afu_context/web/style.css
+  s_cc2bf8551d9c61::t_4b351b425127c6 1-258
+src/afu_context/web/view-model.mjs
+  s_cc2bf8551d9c61::t_bed60a705c9df9 1-514
+src/afu_context/windows_native.py
+  s_cc2bf8551d9c61::t_0bfa8cc7a9159d 1-332
+src/afu_context/worker.py
+  s_cc2bf8551d9c61::t_d6197aabc02cfc 1-202
+src/afu_context_compact/QWEN_NOTICE.md
+  s_cc2bf8551d9c61::t_c69421a7f50891 1-15
+src/afu_context_compact/__init__.py
+  s_cc2bf8551d9c61::t_11f9f7df94fccd 1-53
+src/afu_context_compact/cc_prompt.py
+  s_cc2bf8551d9c61::t_66dd080ce2ff5e 1-74
+src/afu_context_compact/checkpoint.py
+  s_cc2bf8551d9c61::t_2a29cca1dbdfd3 1-158
+src/afu_context_compact/coding_prompt.py
+  s_cc2bf8551d9c61::t_4ebc6fceaebb99 1-7
+src/afu_context_compact/compression.py
+  s_cc2bf8551d9c61::t_18b2146bb3cccb 1-1101
+src/afu_context_compact/compression_prompt.py
+  s_cc2bf8551d9c61::t_1af05a198ae61b 1-34
+src/afu_context_compact/prompt.py
+  s_cc2bf8551d9c61::t_d968ba191f48fb 1-85
+src/afu_context_compact/py.typed
+  s_cc2bf8551d9c61::t_71ae5fa5208bef 1
+src/afu_context_compact/strategies.py
+  s_cc2bf8551d9c61::t_399ddea5252c58 1-364
+src/afu_context_compact/timeouts.py
+  s_cc2bf8551d9c61::t_529adc11fe3cd4 1-5
+src/afu_context_compact/tokenizer.py
+  s_cc2bf8551d9c61::t_0ef09b406b1dae 1-83
+src/afu_context_compact_adapters/__init__.py
+  s_cc2bf8551d9c61::t_6ed38962539277 1-3
+src/afu_context_compact_adapters/anthropic_compressor.py
+  s_cc2bf8551d9c61::t_d5b1845ec2d8c4 1-4
+src/afu_context_compact_adapters/cc.py
+  s_cc2bf8551d9c61::t_cedfeb8eaf4a2c 1-4
+src/afu_context_compact_adapters/cc_boundary.py
+  s_cc2bf8551d9c61::t_11a516ab258dbe 1-4
+src/afu_context_compact_adapters/cc_budget.py
+  s_cc2bf8551d9c61::t_d6ee377458a41e 1-4
+src/afu_context_compact_adapters/cc_usage.py
+  s_cc2bf8551d9c61::t_f29d737222d29d 1-4
+src/afu_context_compact_adapters/common.py
+  s_cc2bf8551d9c61::t_b47c2ffd8a56a4 1-4
+src/afu_context_compact_adapters/conformance.py
+  s_cc2bf8551d9c61::t_6eaf79130cbfab 1-4
+src/afu_context_compact_adapters/dsh.py
+  s_cc2bf8551d9c61::t_f580c640dc84cc 1-4
+src/afu_context_compact_adapters/model_compressor.py
+  s_cc2bf8551d9c61::t_267dd6a08eb83a 1-4
+src/afu_context_compact_adapters/openai_compressor.py
+  s_cc2bf8551d9c61::t_ad65d00ba7c2b7 1-4
+src/afu_context_compact_adapters/pi.py
+  s_cc2bf8551d9c61::t_b4b2c51106f92c 1-4
+src/afu_context_compact_adapters/py.typed
+  s_cc2bf8551d9c61::t_de4b6f67ed3d20 1
+src/afu_context_compact_adapters/tls.py
+  s_cc2bf8551d9c61::t_53365635e0905e 1-4
+src/afu_context_core/__init__.py
+  s_cc2bf8551d9c61::t_89589dde4b193f 1-139
+src/afu_context_core/adapter.py
+  s_cc2bf8551d9c61::t_3a08191d6678ba 1-23
+src/afu_context_core/artifacts.py
+  s_cc2bf8551d9c61::t_360b3781af28c0 1-79
+src/afu_context_core/compact_store.py
+  s_cc2bf8551d9c61::t_90ae20d6ae349d 1-110
+src/afu_context_core/exceptions.py
+  s_cc2bf8551d9c61::t_83c2a4d1e60b02 1-29
+src/afu_context_core/index.py
+  s_cc2bf8551d9c61::t_5d5517d9821e0b 1-94
+src/afu_context_core/invariants.py
+  s_cc2bf8551d9c61::t_220e230ccad1cb 1-36
+src/afu_context_core/materialize.py
+  s_cc2bf8551d9c61::t_63eb5d8e97827f 1-74
+src/afu_context_core/models.py
+  s_cc2bf8551d9c61::t_3c59d6ed9bc172 1-304
+src/afu_context_core/orchestrator.py
+  s_cc2bf8551d9c61::t_ace49485c81365 1-152
+src/afu_context_core/pipeline.py
+  s_cc2bf8551d9c61::t_9b5f706272f6c0 1-660
+src/afu_context_core/py.typed
+  s_cc2bf8551d9c61::t_88e01466f89637 1
+src/afu_context_core/redis_store.py
+  s_cc2bf8551d9c61::t_cce45180b990de 1-208
+src/afu_context_core/schema.py
+  s_cc2bf8551d9c61::t_c66167a9d8b946 1-36
+src/afu_context_core/storage.py
+  s_cc2bf8551d9c61::t_edbf2e00660c1f 1-194
+src/afu_context_core/strategy.py
+  s_cc2bf8551d9c61::t_0daed303fc53d0 1-66
+src/afu_host_integrations/__init__.py
+  s_cc2bf8551d9c61::t_ad7664603ee490 1
+src/afu_host_integrations/claude/__init__.py
+  s_cc2bf8551d9c61::t_aa60a3e0ceeea1 1-10
+src/afu_host_integrations/codex/__init__.py
+  s_cc2bf8551d9c61::t_587c75b1f110c6 1-30
+src/afu_host_integrations/dsh/LICENSE
+  s_cc2bf8551d9c61::t_9f11f1a3ce012c 1-201
+src/afu_host_integrations/dsh/README.md
+  s_cc2bf8551d9c61::t_ae7fec9718e96f 1-6
+src/afu_host_integrations/dsh/package.json
+  s_cc2bf8551d9c61::t_2ffcc051d34073 1-46
+src/afu_host_integrations/dsh/src/commands.ts
+  s_cc2bf8551d9c61::t_f905d20904ba94 1-39
+src/afu_host_integrations/dsh/src/index.test.ts
+  s_cc2bf8551d9c61::t_1295296bf172e7 1-258
+src/afu_host_integrations/dsh/src/index.ts
+  s_cc2bf8551d9c61::t_6c1b98032623f8 1-668
+src/afu_host_integrations/dsh/tsconfig.json
+  s_cc2bf8551d9c61::t_0e012dadcb5e92 1-10
+src/afu_host_integrations/pi/LICENSE
+  s_cc2bf8551d9c61::t_022875a587c675 1-201
+src/afu_host_integrations/pi/README.md
+  s_cc2bf8551d9c61::t_813782e5f969d1 1-6
+src/afu_host_integrations/pi/package.json
+  s_cc2bf8551d9c61::t_e58088730e41b8 1-38
+src/afu_host_integrations/pi/src/index.test.ts
+  s_cc2bf8551d9c61::t_2898f819392663 1-493
+src/afu_host_integrations/pi/src/index.ts
+  s_cc2bf8551d9c61::t_e1e5765bdff519 1-751
+src/afu_host_integrations/pi/tsconfig.json
+  s_cc2bf8551d9c61::t_b9ba599a773fd6 1-10
+src/afu_host_integrations/shared/__init__.py
+  s_cc2bf8551d9c61::t_67cf80e6e7c18e 1
+src/afu_host_integrations/shared/runtime-client/LICENSE
+  s_cc2bf8551d9c61::t_58c92b99f7eaba 1-201
+src/afu_host_integrations/shared/runtime-client/README.md
+  s_cc2bf8551d9c61::t_7c4469ab08d397 1-6
+src/afu_host_integrations/shared/runtime-client/package.json
+  s_cc2bf8551d9c61::t_eeb7cc810d1a0c 1-44
+src/afu_host_integrations/shared/runtime-client/src/commands.ts
+  s_cc2bf8551d9c61::t_5610f94a5af2bc 1-41
+src/afu_host_integrations/shared/runtime-client/src/host-worker.ts
+  s_cc2bf8551d9c61::t_e82381f6119868 1-145
+src/afu_host_integrations/shared/runtime-client/src/index.ts
+  s_cc2bf8551d9c61::t_3767422a4a786a 1-284
+src/afu_host_integrations/shared/runtime-client/src/prefix.ts
+  s_cc2bf8551d9c61::t_09c670657b1f62 1-9
+src/afu_host_integrations/shared/runtime-client/src/protocol.test.ts
+  s_cc2bf8551d9c61::t_8d4d4c20f79820 1-40
+src/afu_host_integrations/shared/runtime-client/src/protocol.ts
+  s_cc2bf8551d9c61::t_ffd96ae33149f3 1-151
+src/afu_host_integrations/shared/runtime-client/src/telemetry.ts
+  s_cc2bf8551d9c61::t_98b6d3d5d47409 1-88
+src/afu_host_integrations/shared/runtime-client/src/worker.test.ts
+  s_cc2bf8551d9c61::t_77c0621e2dd9de 1-79
+src/afu_host_integrations/shared/runtime-client/tsconfig.json
+  s_cc2bf8551d9c61::t_d8d85ffe4ff2fa 1-10
+src/afu_protocol_adapters/__init__.py
+  s_cc2bf8551d9c61::t_1e58a460e2c396 1-40
+src/afu_protocol_adapters/claude/__init__.py
+  s_cc2bf8551d9c61::t_094e65013f7c6e 1-4
+src/afu_protocol_adapters/claude/adapter.py
+  s_cc2bf8551d9c61::t_3ff1d7b52182ca 1-443
+src/afu_protocol_adapters/claude/boundary.py
+  s_cc2bf8551d9c61::t_3280139352f894 1-134
+src/afu_protocol_adapters/claude/budget.py
+  s_cc2bf8551d9c61::t_280a209bb234f6 1-82
+src/afu_protocol_adapters/claude/history.py
+  s_cc2bf8551d9c61::t_a47c7bc590b57a 1-6
+src/afu_protocol_adapters/claude/usage.py
+  s_cc2bf8551d9c61::t_355dac2bf7904f 1-121
+src/afu_protocol_adapters/codex/__init__.py
+  s_cc2bf8551d9c61::t_80334f3ce8eda7 1-4
+src/afu_protocol_adapters/codex/history.py
+  s_cc2bf8551d9c61::t_5ff861d67b1324 1-6
+src/afu_protocol_adapters/dsh/__init__.py
+  s_cc2bf8551d9c61::t_e9b5d4eb0f469d 1-4
+src/afu_protocol_adapters/dsh/adapter.py
+  s_cc2bf8551d9c61::t_525c472df8b612 1-158
+src/afu_protocol_adapters/pi/__init__.py
+  s_cc2bf8551d9c61::t_49ad3628d4bae0 1-4
+src/afu_protocol_adapters/pi/adapter.py
+  s_cc2bf8551d9c61::t_e3b4a4d3aae1e7 1-139
+src/afu_protocol_adapters/providers/__init__.py
+  s_cc2bf8551d9c61::t_6bdc9dee0e8aaa 1
+src/afu_protocol_adapters/providers/anthropic_compressor.py
+  s_cc2bf8551d9c61::t_82df17d8e854d6 1-251
+src/afu_protocol_adapters/providers/model_compressor.py
+  s_cc2bf8551d9c61::t_9845a1e90f91cf 1-32
+src/afu_protocol_adapters/providers/openai_compressor.py
+  s_cc2bf8551d9c61::t_9d1aefcc1ce33e 1-129
+src/afu_protocol_adapters/providers/tls.py
+  s_cc2bf8551d9c61::t_e16ffe8b73c118 1-16
+src/afu_protocol_adapters/py.typed
+  s_cc2bf8551d9c61::t_8b408d9fb7f623 1
+src/afu_protocol_adapters/shared/__init__.py
+  s_cc2bf8551d9c61::t_317c8518b07845 1
+src/afu_protocol_adapters/shared/common.py
+  s_cc2bf8551d9c61::t_5c9c8fd5180781 1-62
+src/afu_protocol_adapters/shared/conformance.py
+  s_cc2bf8551d9c61::t_4cf788cdec780f 1-120
+src/afu_protocol_adapters/shared/history.py
+  s_cc2bf8551d9c61::t_9f69073731b26d 1-122
+tests/conformance/test_official_adapters.py
+  s_cc2bf8551d9c61::t_dfbaf6d571eb52 1-74
+tests/conftest.py
+  s_cc2bf8551d9c61::t_20fd1aced0e0e3 1-33
+tests/dashboard-view-model.test.mjs
+  s_cc2bf8551d9c61::t_a90de88fd0ea31 1-536
+tests/dsh-overlay.test.mjs
+  s_cc2bf8551d9c61::t_05a8bf99d7dc9e 1-60
+tests/dsh-plugin.test.mjs
+  s_cc2bf8551d9c61::t_a6ef8990e72fd3 1-23
+tests/dsh-presets.test.mjs
+  s_cc2bf8551d9c61::t_49f40d009e7e21 1-54
+tests/fake_codex.py
+  s_cc2bf8551d9c61::t_5668b9603e405f 1-133
+tests/host-model-follow.test.mjs
+  s_cc2bf8551d9c61::t_3a0e5978729fa8 1-124
+tests/install-process.test.mjs
+  s_cc2bf8551d9c61::t_57e519864b6270 1-15
+tests/observation-lifecycle.test.mjs
+  s_cc2bf8551d9c61::t_070a70442ef0d8 1-83
+tests/oneclick.test.mjs
+  s_cc2bf8551d9c61::t_e16a1a147cb778 1-113
+tests/platform-bootstrap.test.mjs
+  s_cc2bf8551d9c61::t_be99e7d3e12cb1 1-33
+tests/removed-launch.test.mjs
+  s_cc2bf8551d9c61::t_8c176f1be9db60 1-19
+tests/runtime-bootstrap.test.mjs
+  s_cc2bf8551d9c61::t_78eac33e3b170c 1-39
+tests/summary-prefix.test.mjs
+  s_cc2bf8551d9c61::t_b1f234f5eebeb1 1-42
+tests/test_adapter_layout.py
+  s_cc2bf8551d9c61::t_c99ce5c260fb36 1-40
+tests/test_adapters.py
+  s_cc2bf8551d9c61::t_739af7f7c771f2 1-343
+tests/test_auto_configuration.py
+  s_cc2bf8551d9c61::t_b324a9cf008677 1-21
+tests/test_calibrated_savings.py
+  s_cc2bf8551d9c61::t_04ea3e5ed449d3 1-109
+tests/test_codex_config.py
+  s_cc2bf8551d9c61::t_d062cd70eca98c 1-379
+tests/test_codex_gateway_persistence.py
+  s_cc2bf8551d9c61::t_b2ac99936137a2 1-411
+tests/test_codex_sessions.py
+  s_cc2bf8551d9c61::t_14fcab47cd694c 1-71
+tests/test_compact_summary_envelope.py
+  s_cc2bf8551d9c61::t_b86fdfe9883828 1-19
+tests/test_dashboard_readonly.py
+  s_cc2bf8551d9c61::t_7024b26898ff51 1-172
+tests/test_data_retention.py
+  s_cc2bf8551d9c61::t_947af6f8fdb2d7 1-188
+tests/test_diagnostics.py
+  s_cc2bf8551d9c61::t_7be2638e92af2e 1-298
+tests/test_distribution_windows.py
+  s_cc2bf8551d9c61::t_2b41d509b7ba6d 1-79
+tests/test_dsh_web.py
+  s_cc2bf8551d9c61::t_84aaef2743caa1 1-36
+tests/test_economics.py
+  s_cc2bf8551d9c61::t_ed8ebd0d3eb146 1-83
+tests/test_history_lifecycle.py
+  s_cc2bf8551d9c61::t_b617da5efabe41 1-155
+tests/test_host_support.py
+  s_cc2bf8551d9c61::t_ab5223a8d6a889 1-75
+tests/test_host_worker_config.py
+  s_cc2bf8551d9c61::t_b4a117b604b187 1-26
+tests/test_lifecycle_gc.py
+  s_cc2bf8551d9c61::t_8e92f960e3168e 1-170
+tests/test_local_proxy.py
+  s_cc2bf8551d9c61::t_41a1397d8adb33 1-2818
+tests/test_management_followup.py
+  s_cc2bf8551d9c61::t_ca4cb503d4f6a9 1-82
+tests/test_model_window.py
+  s_cc2bf8551d9c61::t_375a0b9e6282cd 1-138
+tests/test_native_install.py
+  s_cc2bf8551d9c61::t_a07318aa63e29c 1-590
+tests/test_network_route.py
+  s_cc2bf8551d9c61::t_6eacc83a2dbfc9 1-363
+tests/test_observability.py
+  s_cc2bf8551d9c61::t_fc4cff3fb330cf 1-83
+tests/test_pause_doctor.py
+  s_cc2bf8551d9c61::t_675eb8364c2eb0 1-365
+tests/test_release_readiness.py
+  s_cc2bf8551d9c61::t_8245adf422f1b1 1-129
+tests/test_responses_stream_output.py
+  s_cc2bf8551d9c61::t_3d053bc93f6418 1-99
+tests/test_session_titles.py
+  s_cc2bf8551d9c61::t_75a297fda95975 1-366
+tests/test_startup_and_status.py
+  s_cc2bf8551d9c61::t_e4be767536a009 1-532
+tests/test_statusline_window.py
+  s_cc2bf8551d9c61::t_bac2fae5a81b7f 1-129
+tests/test_tls_and_summary_config.py
+  s_cc2bf8551d9c61::t_a0ead53699e2a1 1-30
+tests/test_unified_prompt.py
+  s_cc2bf8551d9c61::t_d6e1efeb82468c 1-43
+tests/test_upgrade_recovery.py
+  s_cc2bf8551d9c61::t_383451c14bab3f 1-76
+tests/test_verification_tools.py
+  s_cc2bf8551d9c61::t_b388367cadace5 1-114
+tests/test_windows_autoload_lifecycle.py
+  s_cc2bf8551d9c61::t_8ddda3f97fb082 1-46
+tests/test_windows_host_command.py
+  s_cc2bf8551d9c61::t_1058c7df0df7ff 1-46
+tests/test_windows_native.py
+  s_cc2bf8551d9c61::t_d90f6496ad7e0c 1-289
+tests/test_windows_support.py
+  s_cc2bf8551d9c61::t_18396c7ed3ee00 1-148
+tests/test_windows_thresholds.py
+  s_cc2bf8551d9c61::t_9b445f45bf4853 1-12
+tests/windows-host-command.test.mjs
+  s_cc2bf8551d9c61::t_46b2b6125bb4cc 1-30
+tests/windows-trigger-defaults.test.mjs
+  s_cc2bf8551d9c61::t_65c9de650a0158 1-14
+tsconfig.host-integrations.json
+  s_cc2bf8551d9c61::t_61e7fe1840e19c 1-15
+uv.lock
+  s_cc2bf8551d9c61::t_dcc010dcf3e492 1-1483
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "c5ad3605383fa30b2221c6b23c4efe3b0d3e2b40",
+  "prompts": {},
+  "sessions": {
+    "s_cc2bf8551d9c61": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "cdd1e0aa-7718-4151-8dd2-31335eee6182",
+        "model": "antchat/GLM-5.3"
+      },
+      "human_author": "玄琛 <xuanchen.yt@alibaba-inc.com>"
+    }
+  }
+}
