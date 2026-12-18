@@ -112,7 +112,7 @@ def state_root():
     ).expanduser()
 
 
-DEFAULT_NPM_PACKAGE = "afucontext"
+DEFAULT_NPM_PACKAGE = "antafucontext"
 
 
 def npm_package_spec():
@@ -134,7 +134,7 @@ def build_info():
     try:
         v = version("afu-context-local")
     except PackageNotFoundError:
-        v = "0.1.0-beta"
+        v = "0.1.1-beta"
     root = Path(os.environ.get("AFU_INSTALL_ROOT", Path(__file__).resolve().parents[2]))
     try:
         manifest = root / "release.json"

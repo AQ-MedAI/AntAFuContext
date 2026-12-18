@@ -1,23 +1,23 @@
-# AFuContext
+# AntAFuContext
 
 <p align="center">
   <a href="README.md">English</a> | <a href="README.zh-CN.md">中文</a>
 </p>
 
 <p align="center">
-  <strong>面向长对话的异步上下文压缩插件</strong> — <em>AFuContext 在后台整理历史，你可以继续当前任务。</em>
+  <strong>面向长对话的异步上下文压缩插件</strong> — <em>AntAFuContext 在后台整理历史，你可以继续当前任务。</em>
 </p>
 
 <p align="center"><sub>后台增量压缩 · 保留最近的消息和工具结果 · 沿用当前对话模型</sub></p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/afucontext/v/0.1.3-beta"><img src="https://img.shields.io/npm/v/afucontext/beta" alt="npm 版本"></a>
+  <a href="https://www.npmjs.com/package/antafucontext/v/0.1.1-beta"><img src="https://img.shields.io/npm/v/antafucontext/beta" alt="npm 版本"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Apache License 2.0"></a>
   <a href="docs/architecture.md"><img src="https://img.shields.io/badge/docs-architecture-333" alt="架构文档"></a>
 </p>
 
 <p align="center">
-  <code>npx afucontext@beta install &lt;宿主&gt;</code><br>
+  <code>npx antafucontext@beta install &lt;宿主&gt;</code><br>
   <sub>将 <code>&lt;宿主&gt;</code> 替换为 <code>claude</code>、<code>codex</code>、<code>pi</code> 或 <code>dsh</code>。选择 DSH 时，追加 <code>--profile &lt;配置名&gt;</code>。</sub>
 </p>
 
@@ -32,11 +32,11 @@
 
 ## 项目简介
 
-AFuContext 为 Claude Code、Codex CLI、Pi 和 DeepSeek Harness（DSH）等 AI 编程助手的长对话提供异步压缩。你照常启动宿主、选择模型和对话。AFU 在后台用当前模型整理旧历史，摘要就绪后可供后续请求使用。
+AntAFuContext 为 Claude Code、Codex CLI、Pi 和 DeepSeek Harness（DSH）等 AI 编程助手的长对话提供异步压缩。你照常启动宿主、选择模型和对话。AFU 在后台用当前模型整理旧历史，摘要就绪后可供后续请求使用。
 
 更多 Agent 支持（Hermes Agent、OpenCode、Muse Code、Qoder 等）持续更新中。
 
-当前 npm 测试版为 **0.1.3-beta**。
+当前 npm 测试版为 **0.1.1-beta**。
 
 <a id="results"></a>
 
@@ -62,13 +62,13 @@ AFuContext 为 Claude Code、Codex CLI、Pi 和 DeepSeek Harness（DSH）等 AI 
 
 | 宿主 | 系统 | 一键安装 | 安装后启动 | 实测版本 |
 | --- | --- | --- | --- | --- |
-| <a id="afu-claude"></a>Claude Code | macOS / Linux | `npx afucontext@beta install claude` | `claude` |  |
-| <a id="afu-codex"></a>Codex CLI | macOS / Linux | `npx afucontext@beta install codex` | `codex` |  |
-| <a id="afu-pi"></a>Pi | macOS / Linux | `npx afucontext@beta install pi` | `pi` | 0.84.4、1.5.0 |
-| <a id="afu-dsh"></a>DSH | macOS / Linux | **直接安装**<br>`npx afucontext@beta install dsh --profile YOUR_PROFILE`<br>**或使用 DSH 插件命令，依次执行**<br>① `npx afucontext@beta install dsh --runtime-only`<br>② `dsh plugin --profile YOUR_PROFILE add afucontext-dsh-plugin@beta` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 |
-| Codex CLI | Windows 10/11¹ | `npx.cmd "afucontext@beta" install codex` | `codex` | 待实机验证 |
-| Pi | Windows 10/11¹ | `npx.cmd "afucontext@beta" install pi` | `pi` | 待实机验证 |
-| DSH | Windows 10/11¹ | `npx.cmd "afucontext@beta" install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 待实机验证 |
+| <a id="afu-claude"></a>Claude Code | macOS / Linux | `npx antafucontext@beta install claude` | `claude` |  |
+| <a id="afu-codex"></a>Codex CLI | macOS / Linux | `npx antafucontext@beta install codex` | `codex` |  |
+| <a id="afu-pi"></a>Pi | macOS / Linux | `npx antafucontext@beta install pi` | `pi` | 0.84.4、1.5.0 |
+| <a id="afu-dsh"></a>DSH | macOS / Linux | **直接安装**<br>`npx antafucontext@beta install dsh --profile YOUR_PROFILE`<br>**或使用 DSH 插件命令，依次执行**<br>① `npx antafucontext@beta install dsh --runtime-only`<br>② `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 |
+| Codex CLI | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install codex` | `codex` | 待实机验证 |
+| Pi | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install pi` | `pi` | 待实机验证 |
+| DSH | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 待实机验证 |
 
 - **macOS / Linux**：支持 Apple Silicon Mac 和 x64 Linux。安装后新开会话即可。
 - **Windows¹**：当前为预览版，尚未完成实机测试。正式版将支持 Codex CLI、Pi 和 DSH。
@@ -77,8 +77,6 @@ AFuContext 为 Claude Code、Codex CLI、Pi 和 DeepSeek Harness（DSH）等 AI 
 
 <details>
 <summary>从源码安装</summary>
-
-当前 `master` 源码构建的是 **0.1.0-beta**。要安装已发布的 **0.1.3-beta**，请使用上表的 npm 命令。
 
 在源码目录中运行以下命令，需要 Python **3.11+** 和 `uv`。
 
@@ -90,7 +88,7 @@ archive=$(npm pack --silent) && npm install -g "./$archive"
 afuctx install claude
 ```
 
-首次执行 `afuctx` 会准备 Python 运行时，约半分钟。之后本页中的 `npx afucontext@beta` 都可以换成 `afuctx`。
+首次执行 `afuctx` 会准备 Python 运行时，约半分钟。之后本页中的 `npx antafucontext@beta` 都可以换成 `afuctx`。
 
 </details>
 
@@ -100,8 +98,8 @@ afuctx install claude
 
 首次安装见[快速开始](#install)。安装后，在终端使用 `afuctx`。下表中的 `<宿主>` 为必填参数，`[宿主]` 为可选参数，可填 `claude`、`codex`、`pi` 或 `dsh`。
 
-- **macOS / Linux**：命令位于 `~/.local/bin`。若终端找不到 `afuctx`，可用 `npx afucontext@beta` 代替。查看最近会话请运行 `npx afucontext@beta status --brief`。
-- **Windows PowerShell**：将命令开头的 `afuctx` 换成 `npx.cmd "afucontext@beta"`。查看最近会话请运行 `npx.cmd "afucontext@beta" status --brief`。
+- **macOS / Linux**：命令位于 `~/.local/bin`。若终端找不到 `afuctx`，可用 `npx antafucontext@beta` 代替。查看最近会话请运行 `npx antafucontext@beta status --brief`。
+- **Windows PowerShell**：将命令开头的 `afuctx` 换成 `npx.cmd "antafucontext@beta"`。查看最近会话请运行 `npx.cmd "antafucontext@beta" status --brief`。
 
 | 命令 | 说明 |
 | --- | --- |
@@ -130,7 +128,7 @@ afuctx install claude
 | `afuctx remove dsh --profile <名称>` | 只移除一个 DSH profile；省略 profile 会移除全部 DSH profile。 |
 | **DSH 插件安装（依次执行）** | |
 | `afuctx install dsh --runtime-only` | 准备 AFU 运行时。 |
-| `dsh plugin --profile <名称> add afucontext-dsh-plugin@beta` | 将插件添加到指定 profile。 |
+| `dsh plugin --profile <名称> add antafucontext-dsh-plugin@beta` | 将插件添加到指定 profile。 |
 | <a id="command-threshold"></a>**调整压缩时机（以 Codex 为例）** | |
 | `afuctx install codex --ratio 0.3` | 在模型窗口的 30% 处触发 |
 | `afuctx install codex --context-window 200000` | 指定模型窗口为 200,000 tokens |

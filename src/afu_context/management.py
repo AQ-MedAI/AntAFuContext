@@ -198,7 +198,12 @@ def report(host=None, *, root=None, config_dir=None, events=None, truncated=Fals
     return result
 
 
-SHORTCUT_MARKER = "# Managed by AFU Context; removed by `afuctx remove`."
+SHORTCUT_MARKER = "# Managed by AntAFuContext; removed by `afuctx remove`."
+LEGACY_SHORTCUT_MARKERS = ("# Managed by AFU Context;",)
+
+
+def _is_owned_shortcut_text(text):
+    return SHORTCUT_MARKER.split(";")[0] in text or any(m in text for m in LEGACY_SHORTCUT_MARKERS)
 
 
 SHORTCUT_NAMES = ("afuctx", "afuctx-admin")
@@ -265,7 +270,7 @@ def install_shortcut(state):
     for name, text in texts.items():
         path = folder / name
         try:
-            if path.is_symlink() or (path.exists() and SHORTCUT_MARKER not in path.read_text(encoding="utf-8", errors="replace")):
+            if path.is_symlink() or (path.exists() and not _is_owned_shortcut_text(path.read_text(encoding="utf-8", errors="replace"))):
                 kept.append(name)
                 continue
             native.atomic(path, text)
@@ -280,7 +285,7 @@ def install_shortcut(state):
 
 def _remove_owned_shortcut(path):
     try:
-        if path.is_file() and not path.is_symlink() and SHORTCUT_MARKER.split(";")[0] in path.read_text(encoding="utf-8", errors="replace"):
+        if path.is_file() and not path.is_symlink() and _is_owned_shortcut_text(path.read_text(encoding="utf-8", errors="replace")):
             path.unlink()
             return True
     except OSError:

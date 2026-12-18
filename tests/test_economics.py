@@ -63,7 +63,7 @@ async def test_priced_dashboard_api(tmp_path):
             icon=await client.get(url+'/favicon.ico')
             assert icon.status==200 and icon.content_type=='image/png'
             page=await (await client.get(url+'/')).text()
-            assert '<title>AFuContext</title>' in page and 'rel="icon"' in page and 'href="/logo.png"' in page
+            assert '<title>AntAFuContext</title>' in page and 'rel="icon"' in page and 'href="/logo.png"' in page
     finally:
         await runner.cleanup()
 

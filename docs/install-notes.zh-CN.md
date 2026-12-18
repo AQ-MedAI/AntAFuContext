@@ -18,7 +18,7 @@
 - Claude Code 和 Codex：安装后新开会话。
 - Pi：扩展在新开的会话里自动加载。Pi **0.84.4** 可直接传 `--provider` 和 `--model`。
 - Pi：需要 `@earendil-works/pi-coding-agent` 0.84.3 到 1.x，已实测 0.84.4 和 1.5.0。如果 `~/.pi/agent/extensions/` 里已有别的扩展的 `index.ts`，Pi 只会加载它；AFU 安装时会把自己的扩展路径加到 `settings.json` 的 `extensions` 里（卸载时只删这一项）。
-- DSH：仅支持 **0.2.2**（已验证 0.2.2-rc.1）。把 `YOUR_PROFILE` 换成要接入的 profile，例如 `headless` 或 `web`。也可以用 DSH 自己的插件命令安装：先运行 `npx afucontext@beta install dsh --runtime-only` 准备运行时，再运行 `dsh plugin --profile YOUR_PROFILE add afucontext-dsh-plugin@beta`。同一 profile 只能用其中一种方式。 仅移除某个 profile 时运行 `npx afucontext@beta remove dsh --profile YOUR_PROFILE`。
+- DSH：仅支持 **0.2.2**（已验证 0.2.2-rc.1）。把 `YOUR_PROFILE` 换成要接入的 profile，例如 `headless` 或 `web`。也可以用 DSH 自己的插件命令安装：先运行 `npx antafucontext@beta install dsh --runtime-only` 准备运行时，再运行 `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta`。同一 profile 只能用其中一种方式。 仅移除某个 profile 时运行 `npx antafucontext@beta remove dsh --profile YOUR_PROFILE`。
 
 ## 重启后
 
@@ -30,8 +30,8 @@ Claude Code 和 Codex 会在会话启动时通过 hook 拉起 AFU 网关，重�
 ## 版本与 npm 镜像
 
 - 安装命令从当前 npm 源获取带有 `beta` 标签的最新版本。镜像源同步新版本可能有延迟。
-- 想立刻装到刚发布的版本，在第一次安装时临时加上公网源：`npx --registry=https://registry.npmjs.org afucontext@beta install codex`。之后的 `afuctx install`、`update`、`remove` 都直接从公网 npm 取最新 beta 版，不需要再加。
-- 第一次运行 npx 会问一次是否安装 afucontext，回车确认即可。
+- 想立刻装到刚发布的版本，在第一次安装时临时加上公网源：`npx --registry=https://registry.npmjs.org antafucontext@beta install codex`。之后的 `afuctx install`、`update`、`remove` 都直接从公网 npm 取最新 beta 版，不需要再加。
+- 第一次运行 npx 会问一次是否安装 antafucontext，回车确认即可。
 - 如果报错含 `with a date before`，请核对 npm 的 `before` 或 `min-release-age`：使用滚动冷却期时，等该版本满足期限后重试；设置了固定截止日期时，需使用允许安装该版本的策略。
 
 ## 已知问题与网络说明

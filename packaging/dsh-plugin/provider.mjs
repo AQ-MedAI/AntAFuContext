@@ -24,10 +24,10 @@ async function engine() {
       return (await import(record.adapter)).default;
     } catch { /* DSH's own compaction stays active below. */ }
   }
-  let runtimePackage = 'afucontext';
+  let runtimePackage = 'antafucontext';
   try {
     const {version} = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
-    runtimePackage = `afucontext@${version}`;
+    runtimePackage = `antafucontext@${version}`;
   } catch { /* The source checkout has no adjacent npm manifest. */ }
   process.stderr.write(`AFU: runtime not found, using DSH compaction. Run: npx ${runtimePackage} install dsh --runtime-only\n`);
   return BasicCompactionEngine;

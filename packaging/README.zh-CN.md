@@ -1,6 +1,6 @@
-# AFU Context · 本地异步上下文压缩
+# AntAFuContext · 本地异步上下文压缩
 
-[English](https://unpkg.com/afucontext@0.1.3-beta/README.md) · **简体中文** · [npm](https://www.npmjs.com/package/afucontext/v/0.1.3-beta) · [一键安装](#install) · [评测效果](#results) · [Web 面板](#dashboard)
+[English](https://unpkg.com/antafucontext@0.1.1-beta/README.md) · **简体中文** · [npm](https://www.npmjs.com/package/antafucontext/v/0.1.1-beta) · [一键安装](#install) · [评测效果](#results) · [Web 面板](#dashboard)
 
 长对话里，同一段工具输出可能随每次请求反复发送。AFU 用宿主当前的模型在后台整理已经结束的对话。摘要就绪后，下一次合适的请求可以用摘要替换旧历史，同时保留之后发生的工具调用和新消息。
 
@@ -16,33 +16,33 @@
 
 ## 快速开始
 
-npm 上的 beta 版本为 **0.1.3-beta**。
+npm 上的 beta 版本为 **0.1.1-beta**。
 
 先安装并登录要使用的宿主，准备 npm、Node.js **22.19+（22.x）或 24+** 和 Python **3.11+**（需在 `PATH` 中）。选一行，在终端执行安装命令（第一次 npx 会问一次是否安装，回车确认即可），然后用最后一列的命令启动。装好后，再加别的宿主、升级、卸载都用 `afuctx`，见[命令](#commands)。
 
 | 宿主 | 系统 | 一键安装 | 安装后启动 | 实测版本 |
 | --- | --- | --- | --- | --- |
-| <a id="afu-claude"></a>Claude Code | macOS / Linux | `npx afucontext@beta install claude` | `claude` | 2.1.293 |
-| <a id="afu-codex"></a>Codex CLI | macOS / Linux | `npx afucontext@beta install codex` | `codex` | 0.153.4 |
-| <a id="afu-pi"></a>Pi | macOS / Linux | `npx afucontext@beta install pi` | `pi` | 0.84.4、1.5.0 |
-| <a id="afu-dsh"></a>DSH | macOS / Linux | `npx afucontext@beta install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 |
-| Codex CLI | Windows 10/11¹ | `npx.cmd "afucontext@beta" install codex` | `codex` | 预览，未实测，下一版本正式提供 |
-| Pi | Windows 10/11¹ | `npx.cmd "afucontext@beta" install pi` | `pi` | 预览，未实测，下一版本正式提供 |
-| DSH | Windows 10/11¹ | `npx.cmd "afucontext@beta" install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 预览，未实测，下一版本正式提供 |
+| <a id="afu-claude"></a>Claude Code | macOS / Linux | `npx antafucontext@beta install claude` | `claude` | 2.1.293 |
+| <a id="afu-codex"></a>Codex CLI | macOS / Linux | `npx antafucontext@beta install codex` | `codex` | 0.153.4 |
+| <a id="afu-pi"></a>Pi | macOS / Linux | `npx antafucontext@beta install pi` | `pi` | 0.84.4、1.5.0 |
+| <a id="afu-dsh"></a>DSH | macOS / Linux | `npx antafucontext@beta install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 |
+| Codex CLI | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install codex` | `codex` | 预览，未实测，下一版本正式提供 |
+| Pi | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install pi` | `pi` | 预览，未实测，下一版本正式提供 |
+| DSH | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 预览，未实测，下一版本正式提供 |
 
 支持 macOS（Apple Silicon）和 x64 Linux；安装后新开会话即可。
 
 ¹ Windows：Codex CLI、Pi、DSH 已实现，但尚未在 Windows 实机测试，本版本仅供预览，下一版本正式提供。请在 PowerShell 中执行，命令里的 `npx.cmd` 和包名两侧的双引号都不能省。Claude Code 暂不支持 Windows。
 
-验证范围、版本与镜像、重启后的启动方式、Pi / DSH 参数和已知问题见 [安装说明](https://unpkg.com/afucontext@0.1.3-beta/docs/install-notes.zh-CN.md)。
+验证范围、版本与镜像、重启后的启动方式、Pi / DSH 参数和已知问题见 [安装说明](https://unpkg.com/antafucontext@0.1.1-beta/docs/install-notes.zh-CN.md)。
 
 <a id="commands"></a>
 
 ## 命令
 
-装好后在终端用 `afuctx`。它在首次安装任一宿主后放到 `~/.local/bin`，目录不存在时自动创建；不改 shell 配置（目录不在 `PATH` 时，安装程序会提示把 `export PATH="$HOME/.local/bin:$PATH"` 加到 `~/.bashrc` 或 `~/.zshrc`），不覆盖你已有的同名命令，移除最后一个宿主时一并删除。没有 `afuctx` 时（Windows，或 `~/.local/bin` 不在 `PATH` 中），把 `afuctx` 换成 `npx afucontext@beta`；Windows PowerShell 用 `npx.cmd "afucontext@beta"`。
+装好后在终端用 `afuctx`。它在首次安装任一宿主后放到 `~/.local/bin`，目录不存在时自动创建；不改 shell 配置（目录不在 `PATH` 时，安装程序会提示把 `export PATH="$HOME/.local/bin:$PATH"` 加到 `~/.bashrc` 或 `~/.zshrc`），不覆盖你已有的同名命令，移除最后一个宿主时一并删除。没有 `afuctx` 时（Windows，或 `~/.local/bin` 不在 `PATH` 中），把 `afuctx` 换成 `npx antafucontext@beta`；Windows PowerShell 用 `npx.cmd "antafucontext@beta"`。
 
-查看最近会话请运行 `npx afucontext@beta status --brief`。 Windows PowerShell 下使用 `npx.cmd "afucontext@beta" status --brief`。
+查看最近会话请运行 `npx antafucontext@beta status --brief`。 Windows PowerShell 下使用 `npx.cmd "antafucontext@beta" status --brief`。
 
 下面的"宿主"是 `claude`、`codex`、`pi` 或 `dsh`；DSH 都要加 `--profile 名称`。
 
@@ -50,9 +50,9 @@ npm 上的 beta 版本为 **0.1.3-beta**。
 
 | 命令 | 作用 |
 | --- | --- |
-| `npx afucontext@beta install 宿主` | 第一次安装 |
+| `npx antafucontext@beta install 宿主` | 第一次安装 |
 | `afuctx install 宿主` | 再加一个宿主 |
-| `afuctx install dsh --runtime-only` | 只准备运行时，配合 `dsh plugin --profile 名称 add afucontext-dsh-plugin@beta` 使用 |
+| `afuctx install dsh --runtime-only` | 只准备运行时，配合 `dsh plugin --profile 名称 add antafucontext-dsh-plugin@beta` 使用 |
 | `afuctx update` | 把已装的所有宿主一次升级到最新 beta 版，按安装时的设置逐个升级，并打印每个的版本变化 |
 | `afuctx upgrade 宿主` | 只升级一个宿主 |
 | `afuctx remove 宿主` | 卸载，宿主配置恢复成安装前的样子；DSH 加 `--profile` 只移除一个 profile，省略则移除全部 |
@@ -122,11 +122,11 @@ AFU 连续几次连不上模型服务时，会自动重新查找并验证一条�
 
 **回答准确率**　启用 AFU 插件后，Claude Code 从 40% 升至 46%，Codex 从 43% 升至 44%，Pi 保持 35%，DSH 从 30% 降至 28%。
 
-![四个宿主启用和未启用 AFU 插件时的回答准确率](https://unpkg.com/afucontext@0.1.3-beta/docs/assets/longmemeval-native-afu-accuracy.svg)
+![四个宿主启用和未启用 AFU 插件时的回答准确率](https://unpkg.com/antafucontext@0.1.1-beta/docs/assets/longmemeval-native-afu-accuracy.svg)
 
 **Token 用量**　按成功请求累计，启用 AFU 插件后，相比不启动插件少用 **45.92%–53.91%** 的 Token。Pi 降幅最大，准确率持平。Pi 的用量从约 836.33 亿降至 385.49 亿 Token（图中 1B = 10 亿 Token）。
 
-![四个宿主成功请求的累计 Token 用量](https://unpkg.com/afucontext@0.1.3-beta/docs/assets/longmemeval-native-afu-tokens.svg)
+![四个宿主成功请求的累计 Token 用量](https://unpkg.com/antafucontext@0.1.1-beta/docs/assets/longmemeval-native-afu-tokens.svg)
 
 <a id="dashboard"></a>
 
@@ -149,9 +149,9 @@ AFU 连续几次连不上模型服务时，会自动重新查找并验证一条�
 - **会话详情**：上下文在每次压缩后的回落、每次压缩的耗时和节省量，以及缓存命中率。宿主把一个对话分成多段时（子代理、起标题请求、宿主自己压缩后），这里会列出各段。
 - **运行状态**：接入情况、版本和异常记录。
 
-每次压缩分三步记录：**请求已接入 → 摘要已生成 → 摘要已应用**。Claude Code 和 Codex 的“已应用”表示替换历史后的请求已收到完整成功响应；Pi 表示已有模型请求用摘要替换了它覆盖的历史；DSH 表示宿主已把摘要写入会话历史。摘要在后台生成，不影响对话。模型未返回的缓存用量显示为未知；节省量按模型服务对未压缩请求报告的实际 token 数校准，与费用一样都是估算，不是供应商账单。需要估算费用时，可按会话提供输入、输出和缓存单价，见[面板与费用](https://unpkg.com/afucontext@0.1.3-beta/docs/local-dashboard.zh-CN.md)。
+每次压缩分三步记录：**请求已接入 → 摘要已生成 → 摘要已应用**。Claude Code 和 Codex 的“已应用”表示替换历史后的请求已收到完整成功响应；Pi 表示已有模型请求用摘要替换了它覆盖的历史；DSH 表示宿主已把摘要写入会话历史。摘要在后台生成，不影响对话。模型未返回的缓存用量显示为未知；节省量按模型服务对未压缩请求报告的实际 token 数校准，与费用一样都是估算，不是供应商账单。需要估算费用时，可按会话提供输入、输出和缓存单价，见[面板与费用](https://unpkg.com/antafucontext@0.1.1-beta/docs/local-dashboard.zh-CN.md)。
 
-![AFU 本地面板的总览页（暗色）](https://unpkg.com/afucontext@0.1.3-beta/docs/assets/dashboard-overview.jpg)
+![AFU 本地面板的总览页（暗色）](https://unpkg.com/antafucontext@0.1.1-beta/docs/assets/dashboard-overview.jpg)
 
 *截图为演示数据。*
 

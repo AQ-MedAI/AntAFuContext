@@ -306,7 +306,7 @@ def exit_status(code):
     return 128 - code if code < 0 else code
 
 
-HELP = """afuctx {version}: AFU Context, local context compression for coding agents
+HELP = """afuctx {version}: AntAFuContext, local context compression for coding agents
 
   afuctx                  status of recent sessions
   afuctx status [HOST]    detailed status (--json for machine output)

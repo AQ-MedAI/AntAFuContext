@@ -509,14 +509,20 @@ def test_upgrade_renames_dashboard_command(tmp_path, monkeypatch, host, old_rel,
 
 
 @posix
-@pytest.mark.parametrize("release_tag,expected", [("beta", "beta"), (None, "latest")])
-def test_afuctx_install_update_and_remove_run_the_npm_package(tmp_path, monkeypatch, release_tag, expected):
-    """Installed shims stay on their release channel, including older stable manifests."""
+@pytest.mark.parametrize("pkg_name,release_tag,expected", [
+    ("antafucontext", "beta", "antafucontext@beta"),
+    ("antafucontext", None, "antafucontext@latest"),
+    ("afucontext", "beta", "afucontext@beta"),
+    (None, None, "antafucontext@beta"),
+])
+def test_afuctx_install_update_and_remove_run_the_npm_package(tmp_path, monkeypatch, pkg_name, release_tag, expected):
+    """Installed shims stay on their release channel and default to antafucontext@beta without a manifest."""
     import subprocess
-    manifest = {"name": "afucontext"}
-    if release_tag:
-        manifest["dist_tag"] = release_tag
-    (tmp_path / "release.json").write_text(json.dumps(manifest))
+    if pkg_name is not None:
+        manifest = {"name": pkg_name}
+        if release_tag:
+            manifest["dist_tag"] = release_tag
+        (tmp_path / "release.json").write_text(json.dumps(manifest))
     monkeypatch.setenv("AFU_INSTALL_ROOT", str(tmp_path))
     home = tmp_path / "home"
     home.mkdir()
@@ -529,4 +535,26 @@ def test_afuctx_install_update_and_remove_run_the_npm_package(tmp_path, monkeypa
     m.install_shortcut(tmp_path / "state")
     for args in (["install", "dsh", "--profile", "web"], ["update"], ["remove", "codex"], ["upgrade", "pi"]):
         out = subprocess.run([str(home / ".local/bin/afuctx"), *args], capture_output=True, text=True, check=True).stdout
-        assert out.split() == ["--yes", "--registry=https://registry.npmjs.org", "afucontext@" + expected, *args]
+        assert out.split() == ["--yes", "--registry=https://registry.npmjs.org", expected, *args]
+
+
+@posix
+def test_legacy_and_current_owned_markers_upgrade_and_remove_cleanly(tmp_path, monkeypatch):
+    home = tmp_path / "home"
+    (home / ".local/bin").mkdir(parents=True)
+    monkeypatch.setattr(m.Path, "home", classmethod(lambda cls: home))
+    # Legacy AFU Context shortcut is recognized and upgraded in place.
+    (home / ".local/bin/afuctx").write_text("#!/bin/sh\n# Managed by AFU Context; removed by `afuctx remove`.\necho old\n")
+    res = m.install_shortcut(tmp_path / "state")
+    assert "afuctx" in res["written"] and m.SHORTCUT_MARKER in (home / ".local/bin/afuctx").read_text()
+    assert m.remove_shortcut() and not (home / ".local/bin/afuctx").exists()
+
+    # Legacy AFU Context slash command file is recognized and upgraded in place.
+    claude_dir = tmp_path / "claude"
+    cmd_path = n.status_command_file("claude", claude_dir, "status")
+    cmd_path.parent.mkdir(parents=True)
+    cmd_path.write_text("<!-- Managed by AFU Context; removed by `afuctx remove`. -->\nold status\n")
+    rec = n.install_status_command("claude", claude_dir, tmp_path / "state", kind="status")
+    assert rec is not None and n.COMMAND_MARKER in cmd_path.read_text()
+    n.remove_status_command(rec)
+    assert not cmd_path.exists()

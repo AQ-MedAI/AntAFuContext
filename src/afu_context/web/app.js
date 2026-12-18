@@ -325,7 +325,7 @@ function renderPage(){
  if(!VIEWS.includes(view)){navigate('overview');return}
  document.querySelectorAll('.page-nav a').forEach(a=>{if(a.dataset.view===(view==='session'?'overview':view))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('page-title').textContent=t('nav.'+view);
- document.title='AFuContext';
+ document.title='AntAFuContext';
  if(!data)return;
  $('overview').hidden=view!=='overview';$('detail').hidden=view!=='session';$('status').hidden=view!=='status';
  if(view==='session'){

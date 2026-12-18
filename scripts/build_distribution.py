@@ -33,7 +33,7 @@ def npm_command(platform=None):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--name", default="afucontext")
+    p.add_argument("--name", default="antafucontext")
     p.add_argument("--prebuilt", action="store_true", help="use platform packs; build packs before publishing")
     a = p.parse_args()
     out = a.out.resolve()
@@ -138,7 +138,7 @@ def main():
         "license": "Apache-2.0",
         "description": "Local asynchronous context compression and diagnostics",
         # npx PACKAGE runs the bin named like the package; afuctx is the command name.
-        "bin": {"afucontext": "bin/afu.mjs", "afuctx": "bin/afu.mjs", "afu": "bin/afu.mjs"},
+        "bin": {"antafucontext": "bin/afu.mjs", "afuctx": "bin/afu.mjs", "afu": "bin/afu.mjs"},
         "engines": {"node": "^22.19.0 || >=24.0.0"},
         # A new scoped package is private (paid) unless published as public.
         "publishConfig": {"access": "public", "tag": dist_tag},

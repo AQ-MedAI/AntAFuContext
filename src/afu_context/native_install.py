@@ -208,7 +208,12 @@ NETWORK_ENV = (
 PROXY_VARS = ("https_proxy", "http_proxy", "all_proxy")
 
 
-COMMAND_MARKER = "<!-- Managed by AFU Context; removed by `afuctx remove`. -->"
+COMMAND_MARKER = "<!-- Managed by AntAFuContext; removed by `afuctx remove`. -->"
+LEGACY_COMMAND_MARKERS = ("<!-- Managed by AFU Context; removed by `afuctx remove`. -->",)
+
+
+def _is_owned_command_text(text):
+    return COMMAND_MARKER in text or any(m in text for m in LEGACY_COMMAND_MARKERS)
 # Shell comment appended to the status line command AFU installs.
 STATUSLINE_MARKER = "# afu-context-statusline"
 
@@ -322,7 +327,7 @@ def install_status_command(host, directory, state, previous=None, kind="status")
         try:
             text = legacy.read_text(encoding="utf-8", errors="replace") if legacy.is_file() and not legacy.is_symlink() else ""
             # Only a file AFU generated (marker plus generated command line).
-            if COMMAND_MARKER in text and "afu_context.local_cli" in text:
+            if _is_owned_command_text(text) and "afu_context.local_cli" in text:
                 legacy.unlink()
         except OSError:
             pass
@@ -331,7 +336,7 @@ def install_status_command(host, directory, state, previous=None, kind="status")
     try:
         if path.is_symlink():
             return None
-        if path.exists() and COMMAND_MARKER not in path.read_text(encoding="utf-8", errors="replace"):
+        if path.exists() and not _is_owned_command_text(path.read_text(encoding="utf-8", errors="replace")):
             return None  # The user's own command of the same name wins.
         created = [] if not previous else list(previous.get("created_dirs", []))
         parent = path.parent

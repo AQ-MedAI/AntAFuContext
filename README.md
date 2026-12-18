@@ -1,23 +1,23 @@
-# AFuContext
+# AntAFuContext
 
 <p align="center">
   <a href="README.md">English</a> | <a href="README.zh-CN.md">中文</a>
 </p>
 
 <p align="center">
-  <strong>Asynchronous context compaction for long conversations</strong> — <em>Keep working while AFuContext summarizes earlier messages.</em>
+  <strong>Asynchronous context compaction for long conversations</strong> — <em>Keep working while AntAFuContext summarizes earlier messages.</em>
 </p>
 
 <p align="center"><sub>Incremental background summaries · Recent messages and tool results preserved · Uses your current model</sub></p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/afucontext/v/0.1.3-beta"><img src="https://img.shields.io/npm/v/afucontext/beta" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/antafucontext/v/0.1.1-beta"><img src="https://img.shields.io/npm/v/antafucontext/beta" alt="npm version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Apache License 2.0"></a>
   <a href="docs/architecture.md"><img src="https://img.shields.io/badge/docs-architecture-333" alt="Architecture guide"></a>
 </p>
 
 <p align="center">
-  <code>npx afucontext@beta install &lt;host&gt;</code><br>
+  <code>npx antafucontext@beta install &lt;host&gt;</code><br>
   <sub>Replace <code>&lt;host&gt;</code> with <code>claude</code>, <code>codex</code>, <code>pi</code>, or <code>dsh</code>; for DSH, append <code>--profile &lt;name&gt;</code>.</sub>
 </p>
 
@@ -32,11 +32,11 @@
 
 ## Overview
 
-AFuContext adds asynchronous conversation compaction to Claude Code, Codex CLI, Pi, DeepSeek Harness (DSH) and other AI coding assistants. Start your host and choose a model as usual. AFU uses that model to summarize earlier messages in the background so later requests can reuse the summary.
+AntAFuContext adds asynchronous conversation compaction to Claude Code, Codex CLI, Pi, DeepSeek Harness (DSH) and other AI coding assistants. Start your host and choose a model as usual. AFU uses that model to summarize earlier messages in the background so later requests can reuse the summary.
 
 Support for more agents (Hermes Agent, OpenCode, Muse Code, Qoder, etc.) is coming soon.
 
-The current npm beta release is **0.1.3-beta**.
+The current npm beta release is **0.1.1-beta**.
 
 <a id="results"></a>
 
@@ -62,13 +62,13 @@ Start with a working host that can already send a message, plus npm, Node.js **2
 
 | Host | System | Install | Launch | Tested version |
 | --- | --- | --- | --- | --- |
-| <a id="afu-claude"></a>Claude Code | macOS / Linux | `npx afucontext@beta install claude` | `claude` |  |
-| <a id="afu-codex"></a>Codex CLI | macOS / Linux | `npx afucontext@beta install codex` | `codex` |  |
-| <a id="afu-pi"></a>Pi | macOS / Linux | `npx afucontext@beta install pi` | `pi` | 0.84.4, 1.5.0 |
-| <a id="afu-dsh"></a>DSH | macOS / Linux | **Direct install**<br>`npx afucontext@beta install dsh --profile YOUR_PROFILE`<br>**Or use the DSH plugin manager, in order**<br>① `npx afucontext@beta install dsh --runtime-only`<br>② `dsh plugin --profile YOUR_PROFILE add afucontext-dsh-plugin@beta` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 |
-| Codex CLI | Windows 10/11¹ | `npx.cmd "afucontext@beta" install codex` | `codex` | Awaiting hardware testing |
-| Pi | Windows 10/11¹ | `npx.cmd "afucontext@beta" install pi` | `pi` | Awaiting hardware testing |
-| DSH | Windows 10/11¹ | `npx.cmd "afucontext@beta" install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | Awaiting hardware testing |
+| <a id="afu-claude"></a>Claude Code | macOS / Linux | `npx antafucontext@beta install claude` | `claude` |  |
+| <a id="afu-codex"></a>Codex CLI | macOS / Linux | `npx antafucontext@beta install codex` | `codex` |  |
+| <a id="afu-pi"></a>Pi | macOS / Linux | `npx antafucontext@beta install pi` | `pi` | 0.84.4, 1.5.0 |
+| <a id="afu-dsh"></a>DSH | macOS / Linux | **Direct install**<br>`npx antafucontext@beta install dsh --profile YOUR_PROFILE`<br>**Or use the DSH plugin manager, in order**<br>① `npx antafucontext@beta install dsh --runtime-only`<br>② `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 |
+| Codex CLI | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install codex` | `codex` | Awaiting hardware testing |
+| Pi | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install pi` | `pi` | Awaiting hardware testing |
+| DSH | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | Awaiting hardware testing |
 
 - **macOS / Linux**: Supports Apple Silicon Macs and x64 Linux. Start a new session after installation.
 - **Windows¹**: Available in preview and awaiting testing on Windows hardware. The stable release will support Codex CLI, Pi and DSH.
@@ -77,8 +77,6 @@ Start with a working host that can already send a message, plus npm, Node.js **2
 
 <details>
 <summary>Install from source</summary>
-
-The current `master` source builds **0.1.0-beta**. To install the published **0.1.3-beta**, use the npm commands in the table above.
 
 From the source directory, run these commands with Python **3.11+** and `uv` installed.
 
@@ -90,7 +88,7 @@ archive=$(npm pack --silent) && npm install -g "./$archive"
 afuctx install claude
 ```
 
-The first `afuctx` invocation prepares the Python runtime, which takes about half a minute. After that, you can use `afuctx` wherever this page shows `npx afucontext@beta`.
+The first `afuctx` invocation prepares the Python runtime, which takes about half a minute. After that, you can use `afuctx` wherever this page shows `npx antafucontext@beta`.
 
 </details>
 
@@ -100,8 +98,8 @@ The first `afuctx` invocation prepares the Python runtime, which takes about hal
 
 For your first installation, see [Quick start](#install). After installation, run `afuctx` in your terminal. In the table, `<host>` is required and `[host]` is optional. Host names are `claude`, `codex`, `pi` and `dsh`.
 
-- **macOS / Linux**: The command is installed in `~/.local/bin`. If your shell cannot find it, run the same subcommands with `npx afucontext@beta`. To see recent sessions, run `npx afucontext@beta status --brief`.
-- **Windows PowerShell**: Replace the leading `afuctx` with `npx.cmd "afucontext@beta"`. To see recent sessions, run `npx.cmd "afucontext@beta" status --brief`.
+- **macOS / Linux**: The command is installed in `~/.local/bin`. If your shell cannot find it, run the same subcommands with `npx antafucontext@beta`. To see recent sessions, run `npx antafucontext@beta status --brief`.
+- **Windows PowerShell**: Replace the leading `afuctx` with `npx.cmd "antafucontext@beta"`. To see recent sessions, run `npx.cmd "antafucontext@beta" status --brief`.
 
 | Command | Description |
 | --- | --- |
@@ -130,7 +128,7 @@ For your first installation, see [Quick start](#install). After installation, ru
 | `afuctx remove dsh --profile <name>` | Remove one DSH profile. Omitting the profile removes all DSH profiles. |
 | **Install through DSH's plugin manager (run in order)** | |
 | `afuctx install dsh --runtime-only` | Prepare the AFU runtime. |
-| `dsh plugin --profile <name> add afucontext-dsh-plugin@beta` | Add the plugin to the named profile. |
+| `dsh plugin --profile <name> add antafucontext-dsh-plugin@beta` | Add the plugin to the named profile. |
 | <a id="command-threshold"></a>**Adjust the compaction threshold (Codex examples)** | |
 | `afuctx install codex --ratio 0.3` | Trigger compaction at 30% of the model window. |
 | `afuctx install codex --context-window 200000` | Set the model window to 200,000 tokens. |

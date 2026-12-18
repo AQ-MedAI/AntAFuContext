@@ -16,7 +16,7 @@ let args=process.argv.slice(2);
 // State lives in the user's home directory; files written as root through
 // sudo become unreadable for that user. Root's own login is fine.
 if(process.platform!=='win32'&&process.getuid?.()===0&&process.env.SUDO_USER&&!['--version','-v','version','--help','-h','help'].includes(args[0]??'--help')){
-  console.error('afucontext: do not run AFU under sudo. AFU keeps its state in your home directory, and files written as root become unreadable for you. Run the same command again without sudo.');
+  console.error('antafucontext: do not run AFU under sudo. AFU keeps its state in your home directory, and files written as root become unreadable for you. Run the same command again without sudo.');
   process.exit(2);
 }
 if(['install','upgrade','status','remove','gc','native','repair','off','on','doctor'].includes(args[0])){
@@ -83,8 +83,8 @@ try{
   // Only the bare launcher prints its own banner; "afu ui --help" and
   // "afu claude --help" belong to the subcommand or the host.
   if(!args.length || (['--help','-h'].includes(args[0]))){
-    const pkg=manifest.name||'afucontext',npx=`npx ${pkg}@${manifest.dist_tag || 'latest'}`;
-    console.log(`afuctx ${manifest.version}: AFU Context, local context compression for coding agents\n\n  ${npx} install [claude|codex|pi|dsh]\n  ${npx} update            upgrade every installed host\n  ${npx} remove HOST\n  ${npx} status [HOST]\n  ${npx} dashboard         open the local dashboard\n  ${npx} gc --dry-run\n  ${npx} --version\n\nAfter installing, the same commands are on PATH as afuctx (status, dashboard, --help, --version) and afuctx-admin (dashboard); afuctx install, update and remove run this package from npm. Host login remains managed by the host.`);
+    const pkg=manifest.name||'antafucontext',npx=`npx ${pkg}@${manifest.dist_tag || 'latest'}`;
+    console.log(`afuctx ${manifest.version}: AntAFuContext, local context compression for coding agents\n\n  ${npx} install [claude|codex|pi|dsh]\n  ${npx} update            upgrade every installed host\n  ${npx} remove HOST\n  ${npx} status [HOST]\n  ${npx} dashboard         open the local dashboard\n  ${npx} gc --dry-run\n  ${npx} --version\n\nAfter installing, the same commands are on PATH as afuctx (status, dashboard, --help, --version) and afuctx-admin (dashboard); afuctx install, update and remove run this package from npm. Host login remains managed by the host.`);
     process.exit(0);
   }
   if(['--version','-v','version'].includes(args[0])){console.log(manifest.version);process.exit(0);}

@@ -18,7 +18,7 @@
 - Claude Code and Codex: start a new session.
 - Pi: the extension loads in new sessions. With Pi **0.84.4**, pass `--provider` and `--model` on the Pi command line.
 - Pi: needs `@earendil-works/pi-coding-agent` 0.84.3 to 1.x; tested with 0.84.4 and 1.5.0. When `~/.pi/agent/extensions/` holds another extension's `index.ts`, Pi loads only that file; AFU then lists its own extension in `settings.json` `extensions` (and removes only that entry on uninstall).
-- DSH: only **0.2.2** is supported (verified with 0.2.2-rc.1). Replace `YOUR_PROFILE` with the profile to integrate, such as `headless` or `web`. You can also use DSH's own plugin command: run `npx afucontext@beta install dsh --runtime-only` to prepare the runtime, then `dsh plugin --profile YOUR_PROFILE add afucontext-dsh-plugin@beta`. Use one method per profile. To remove AFU from one profile only, run `npx afucontext@beta remove dsh --profile YOUR_PROFILE`.
+- DSH: only **0.2.2** is supported (verified with 0.2.2-rc.1). Replace `YOUR_PROFILE` with the profile to integrate, such as `headless` or `web`. You can also use DSH's own plugin command: run `npx antafucontext@beta install dsh --runtime-only` to prepare the runtime, then `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta`. Use one method per profile. To remove AFU from one profile only, run `npx antafucontext@beta remove dsh --profile YOUR_PROFILE`.
 
 ## After a reboot
 
@@ -30,8 +30,8 @@ Claude Code and Codex start the AFU gateway from their session hooks, so it come
 ## Versions and npm mirrors
 
 - The commands install the newest release tagged `beta` in your npm registry. Mirrors may take time to pick up a new beta.
-- To install a release the day it is published, add the public registry to the first install only: `npx --registry=https://registry.npmjs.org afucontext@beta install codex`. Later `afuctx install`, `update` and `remove` always fetch the latest beta from the public registry.
-- The first npx run asks once whether to install afucontext; press Enter.
+- To install a release the day it is published, add the public registry to the first install only: `npx --registry=https://registry.npmjs.org antafucontext@beta install codex`. Later `afuctx install`, `update` and `remove` always fetch the latest beta from the public registry.
+- The first npx run asks once whether to install antafucontext; press Enter.
 - If npm reports `with a date before`, check `before` and `min-release-age`: with a rolling cooldown, retry after it expires; with a fixed cutoff, the effective policy must allow that publication date.
 
 ## Known issues and network notes
