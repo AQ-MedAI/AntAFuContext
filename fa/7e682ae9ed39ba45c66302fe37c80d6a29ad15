@@ -1,0 +1,54 @@
+CHANGELOG.md
+  s_cc2bf8551d9c61::t_d3742c13e773cf 1-13
+README.md
+  s_cc2bf8551d9c61::t_d3742c13e773cf 14,39
+src/afu_context/diagnostics.py
+  s_cc2bf8551d9c61::t_d3742c13e773cf 50,137
+src/afu_context/local_proxy.py
+  s_cc2bf8551d9c61::t_d3742c13e773cf 992,1046,1096-1098,1120-1123,1161-1164,1168-1170,1533-1537
+tests/test_network_route.py
+  s_cc2bf8551d9c61::t_d3742c13e773cf 11,48,230-232,368-436
+src/afu_context/network_route.py
+  s_cc2bf8551d9c61::t_d3742c13e773cf 39-42,149-150,206
+README.zh-CN.md
+  s_cc2bf8551d9c61::t_d3742c13e773cf 14,39
+scripts/build_distribution.py
+  s_cc2bf8551d9c61::t_d3742c13e773cf 112,158
+src/afu_context/management.py
+  s_cc2bf8551d9c61::t_d3742c13e773cf 456
+packaging/README.zh-CN.md
+  s_cc2bf8551d9c61::t_d3742c13e773cf 3,19,37,125,129,152,154
+packaging/README.md
+  s_cc2bf8551d9c61::t_d3742c13e773cf 3,19,37,125,129,152,154
+pyproject.toml
+  s_cc2bf8551d9c61::t_d3742c13e773cf 7
+src/afu_context/web/view-model.mjs
+  s_cc2bf8551d9c61::t_d3742c13e773cf 138,153
+src/afu_context/native_install.py
+  s_cc2bf8551d9c61::t_d3742c13e773cf 591-603,638
+package.json
+  s_cc2bf8551d9c61::t_d3742c13e773cf 3
+package-lock.json
+  s_cc2bf8551d9c61::t_4f13de3abfdc41 3,9
+uv.lock
+  s_cc2bf8551d9c61::t_fa868d3941f333 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "fa7e682ae9ed39ba45c66302fe37c80d6a29ad15",
+  "prompts": {},
+  "sessions": {
+    "s_cc2bf8551d9c61": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "cdd1e0aa-7718-4151-8dd2-31335eee6182",
+        "model": "antchat/GLM-5.3"
+      },
+      "human_author": "玄琛 <xuanchen.yt@alibaba-inc.com>"
+    }
+  },
+  "trace_turns": {
+    "t_d3742c13e773cf": 14
+  }
+}
