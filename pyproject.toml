@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "afu-context-local"
-version = "0.1.1b0"
+version = "0.1.2b0"
 description = "Local asynchronous context compression for Claude Code, Codex, Pi and DSH"
 readme = "packaging/README.md"
 license = "Apache-2.0"

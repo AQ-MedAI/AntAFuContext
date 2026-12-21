@@ -36,7 +36,10 @@ class Route:
     def kind(self) -> str:
         if self.proxy is None:
             return "direct"
-        return "socks" if urlsplit(self.proxy).scheme.startswith("socks") else "http"
+        scheme = urlsplit(self.proxy).scheme
+        if scheme == "pac":
+            return "pac"
+        return "socks" if scheme.startswith("socks") else "http"
 
     def redacted(self) -> str:
         if self.proxy is None:
@@ -143,6 +146,8 @@ def candidate_routes(upstream: str, environ=None, recorded=None, system=macos_sy
 def connector_for(route: Route, ssl_context):
     """aiohttp connector and per-request proxy argument for one route."""
     from aiohttp import TCPConnector
+    if route.kind == "pac":
+        raise ValueError("PAC is not a proxy endpoint")
     if route.kind == "socks":
         from aiohttp_socks import ProxyConnector
         # rdns: the proxy resolves the name, as a browser does through SOCKS5h.
@@ -198,7 +203,7 @@ async def probe(upstream: str, route: Route, ssl_context=None, timeout: float = 
     path works. A 407 comes from the proxy and means it needs credentials.
     """
     import aiohttp
-    if route.proxy == "pac://unsupported":
+    if route.kind == "pac":
         return ProbeResult(route, False, "pac_unsupported")
     if ssl_context is None:
         from .local_proxy import client_ssl_context

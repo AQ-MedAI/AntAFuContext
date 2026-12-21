@@ -11,7 +11,7 @@
 <p align="center"><sub>后台增量压缩 · 保留最近的消息和工具结果 · 沿用当前对话模型</sub></p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/antafucontext/v/0.1.1-beta"><img src="https://img.shields.io/npm/v/antafucontext/beta" alt="npm 版本"></a>
+  <a href="https://www.npmjs.com/package/antafucontext/v/0.1.2-beta"><img src="https://img.shields.io/npm/v/antafucontext/beta" alt="npm 版本"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Apache License 2.0"></a>
   <a href="docs/architecture.md"><img src="https://img.shields.io/badge/docs-architecture-333" alt="架构文档"></a>
 </p>
@@ -36,7 +36,7 @@ AntAFuContext 为 Claude Code、Codex CLI、Pi 和 DeepSeek Harness（DSH）等 
 
 更多 Agent 支持（Hermes Agent、OpenCode、Muse Code、Qoder 等）持续更新中。
 
-当前 npm 测试版为 **0.1.1-beta**。
+当前 npm 测试版为 **0.1.2-beta**。 [更新日志](CHANGELOG.md)
 
 <a id="results"></a>
 

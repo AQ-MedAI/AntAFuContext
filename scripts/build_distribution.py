@@ -109,6 +109,7 @@ def main():
             )
             (dest / source.name).write_text(text, encoding="utf-8")
     shutil.copy2(ROOT / "LICENSE", out / "LICENSE")
+    shutil.copy2(ROOT / "CHANGELOG.md", out / "CHANGELOG.md")
     shutil.copy2(ROOT / "packaging/README.md", out / "README.md")
     shutil.copy2(ROOT / "packaging/README.zh-CN.md", out / "README.zh-CN.md")
     release_docs = ("install-notes.md", "install-notes.zh-CN.md", "local-dashboard.md",
@@ -154,6 +155,7 @@ def main():
             "release.json",
             "README.md",
             "README.zh-CN.md",
+            "CHANGELOG.md",
             "LICENSE",
         ],
     }

@@ -11,7 +11,7 @@
 <p align="center"><sub>Incremental background summaries · Recent messages and tool results preserved · Uses your current model</sub></p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/antafucontext/v/0.1.1-beta"><img src="https://img.shields.io/npm/v/antafucontext/beta" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/antafucontext/v/0.1.2-beta"><img src="https://img.shields.io/npm/v/antafucontext/beta" alt="npm version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Apache License 2.0"></a>
   <a href="docs/architecture.md"><img src="https://img.shields.io/badge/docs-architecture-333" alt="Architecture guide"></a>
 </p>
@@ -36,7 +36,7 @@ AntAFuContext adds asynchronous conversation compaction to Claude Code, Codex CL
 
 Support for more agents (Hermes Agent, OpenCode, Muse Code, Qoder, etc.) is coming soon.
 
-The current npm beta release is **0.1.1-beta**.
+The current npm beta release is **0.1.2-beta**. [Changelog](CHANGELOG.md)
 
 <a id="results"></a>
 

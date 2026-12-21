@@ -1,6 +1,6 @@
 # AntAFuContext · Local asynchronous context compression
 
-**English** · [简体中文](https://unpkg.com/antafucontext@0.1.1-beta/README.zh-CN.md) · [npm](https://www.npmjs.com/package/antafucontext/v/0.1.1-beta) · [Install](#install) · [Results](#results) · [Dashboard](#dashboard)
+**English** · [简体中文](https://unpkg.com/antafucontext@0.1.2-beta/README.zh-CN.md) · [npm](https://www.npmjs.com/package/antafucontext/v/0.1.2-beta) · [Install](#install) · [Results](#results) · [Dashboard](#dashboard)
 
 In a long session, the same tool output can travel with every model request. AFU uses the host’s selected model to summarize completed history in the background. Once ready, the summary can replace that history on a later request while preserving newer tool calls and messages.
 
@@ -16,7 +16,7 @@ In a long session, the same tool output can travel with every model request. AFU
 
 ## Quick start
 
-The published npm beta is **0.1.1-beta**.
+The published npm beta is **0.1.2-beta**. [Changelog](https://unpkg.com/antafucontext@0.1.2-beta/CHANGELOG.md)
 
 Install and sign in to your host first. You need npm, Node.js **22.19+ (22.x) or 24+** and Python **3.11+** on `PATH`. Pick one row, run the install command in your terminal (the first npx run asks once to install the package; press Enter), then use the launch command. After that, add hosts, upgrade and remove with `afuctx`; see [Commands](#commands).
 
@@ -34,7 +34,7 @@ Supported on macOS (Apple Silicon) and Linux x64. Start a new session after inst
 
 ¹ Windows: Codex CLI, Pi and DSH are implemented but not yet tested on Windows hardware; this release is a preview, and Windows support becomes official in the next release. Run the commands in PowerShell; `npx.cmd` and the quotes around the package name are required there. Claude Code on Windows is not supported yet.
 
- See [Installation notes](https://unpkg.com/antafucontext@0.1.1-beta/docs/install-notes.md) for verification scope, versions and mirrors, startup after reboot, Pi / DSH options and known issues.
+ See [Installation notes](https://unpkg.com/antafucontext@0.1.2-beta/docs/install-notes.md) for verification scope, versions and mirrors, startup after reboot, Pi / DSH options and known issues.
 
 <a id="commands"></a>
 
@@ -122,11 +122,11 @@ We evaluated each host on 500 LongMemEval-M samples both without the AFU plugin 
 
 **Answer accuracy.** With the AFU plugin enabled, Claude Code rose from 40% to 46% and Codex from 43% to 44%. Pi held steady at 35%, while DSH fell from 30% to 28%.
 
-![Answer accuracy with and without the AFU plugin on each host](https://unpkg.com/antafucontext@0.1.1-beta/docs/assets/longmemeval-native-afu-accuracy.en.svg)
+![Answer accuracy with and without the AFU plugin on each host](https://unpkg.com/antafucontext@0.1.2-beta/docs/assets/longmemeval-native-afu-accuracy.en.svg)
 
 **Token usage.** Successful requests used **45.92%–53.91%** fewer tokens in total with the AFU plugin enabled. Pi saw the largest reduction, with accuracy holding steady. Pi usage fell from 83.63B to 38.55B tokens (B = billion).
 
-![Total tokens used by successful requests on each host](https://unpkg.com/antafucontext@0.1.1-beta/docs/assets/longmemeval-native-afu-tokens.en.svg)
+![Total tokens used by successful requests on each host](https://unpkg.com/antafucontext@0.1.2-beta/docs/assets/longmemeval-native-afu-tokens.en.svg)
 
 <a id="dashboard"></a>
 
@@ -149,9 +149,9 @@ Run `afuctx status`, or the status command inside a host session (see [Commands]
 - **Session detail**: the context drop after each compaction, how long each one took and what it saved, and cache hit rates. A conversation the host split into segments (sub-agents, title requests, its own compaction) lists them here.
 - **Status**: integrations, versions and issues.
 
-Each compaction is recorded in three steps: **request observed → summary ready → summary applied**. For Claude Code and Codex, "applied" means a request carrying the summary received a complete successful response; for Pi it means a model request was sent with the summary in place of the history it covers; for DSH it means the host committed the summary to session history. Summaries run in the background and never delay the conversation. Unreported cache usage is shown as unknown; savings are calibrated against the token counts the model service reports for requests sent without a summary, and like costs they are estimates, not provider bills. To estimate cost, supply per-session input, output and cache prices; see [Dashboard and costs](https://unpkg.com/antafucontext@0.1.1-beta/docs/local-dashboard.md).
+Each compaction is recorded in three steps: **request observed → summary ready → summary applied**. For Claude Code and Codex, "applied" means a request carrying the summary received a complete successful response; for Pi it means a model request was sent with the summary in place of the history it covers; for DSH it means the host committed the summary to session history. Summaries run in the background and never delay the conversation. Unreported cache usage is shown as unknown; savings are calibrated against the token counts the model service reports for requests sent without a summary, and like costs they are estimates, not provider bills. To estimate cost, supply per-session input, output and cache prices; see [Dashboard and costs](https://unpkg.com/antafucontext@0.1.2-beta/docs/local-dashboard.md).
 
-![AFU local dashboard overview (dark)](https://unpkg.com/antafucontext@0.1.1-beta/docs/assets/dashboard-overview.en.jpg)
+![AFU local dashboard overview (dark)](https://unpkg.com/antafucontext@0.1.2-beta/docs/assets/dashboard-overview.en.jpg)
 
 *Demo data.*
 

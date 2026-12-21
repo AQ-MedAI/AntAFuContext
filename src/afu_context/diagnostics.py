@@ -47,7 +47,7 @@ EVENTS = {
     "host_measure_unavailable",
 }
 NETWORK_REASONS = {
-    "transport_error", "proxy_unreachable", "proxy_timeout", "proxy_auth_required", "proxy_refused",
+    "pac_unsupported", "transport_error", "proxy_unreachable", "proxy_timeout", "proxy_auth_required", "proxy_refused",
     "dns_error", "tls_certificate", "tls_error", "connect_timeout", "connection_refused",
     "connection_failed", "upstream_disconnected",
 }
@@ -134,7 +134,7 @@ def build_info():
     try:
         v = version("afu-context-local")
     except PackageNotFoundError:
-        v = "0.1.1-beta"
+        v = "0.1.2-beta"
     root = Path(os.environ.get("AFU_INSTALL_ROOT", Path(__file__).resolve().parents[2]))
     try:
         manifest = root / "release.json"

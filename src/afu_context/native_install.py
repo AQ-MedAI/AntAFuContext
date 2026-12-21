@@ -588,6 +588,19 @@ def remove_codex_artifact_store(root: Path) -> bool:
         return False
 
 
+def verified_pac_fallback(root):
+    """Only reuse a direct probe made after PAC detection for this installation."""
+    try:
+        check = read(root / "network-check.json")
+        route = check.get("route", {})
+        return (check.get("status") == "reachable" and route.get("route") == "direct"
+                and route.get("ok") is True and any(
+                    a.get("source") == "system" and a.get("reason") == "pac_unsupported"
+                    for a in check.get("attempts", [])))
+    except (OSError, ValueError, AttributeError, TypeError):
+        return False
+
+
 async def serve(root, standby=True):
     from .local_cli import JsonLog
 
@@ -622,6 +635,7 @@ async def serve(root, standby=True):
         host_windows=lambda: host_windows(root),
         host_session_windows=lambda: host_session_windows(root),
         reroute=lambda: reroute(root),
+        pac_direct_verified=verified_pac_fallback(root),
     )
     from .lifecycle import GatewayLifecycle
     stop = asyncio.Event()
