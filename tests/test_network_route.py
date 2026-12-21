@@ -8,6 +8,7 @@ fails DNS. The HTTP proxy speaks CONNECT, the SOCKS5 proxy speaks SOCKS5
 import asyncio
 import json
 import os
+import socket
 import ssl
 import struct
 import subprocess
@@ -44,6 +45,7 @@ async def start_upstream(tls):
 
     app = web.Application()
     app.router.add_post("/v1/responses", responses)
+    app.router.add_post("/v1/messages", responses)
     async def missing(request):
         return web.Response(status=404)
 
@@ -225,7 +227,9 @@ def test_scutil_parsing_and_bypass():
     env = {"HTTPS_PROXY": "http://127.0.0.1:8080"}
     assert nr.candidate_routes("https://api.openai.com/v1", env, {}, system=lambda: route)[0].proxy == "http://127.0.0.1:8080"
     pac = nr.parse_scutil("<dictionary> {\n  ProxyAutoConfigEnable : 1\n}")
-    assert pac.proxy == "pac://unsupported"
+    assert pac.proxy == "pac://unsupported" and pac.kind == "pac"
+    with pytest.raises(ValueError, match="PAC"):
+        nr.connector_for(pac, None)
     assert nr.no_proxy_with_loopback("corp.example") == "corp.example,localhost,127.0.0.1,::1"
 
 
@@ -361,3 +365,72 @@ async def test_switching_route_never_breaks_an_in_flight_stream(monkeypatch, tls
         assert counter["connect"] == 2  # one request per proxy; nothing replayed
     finally:
         await proxy.close(); first.close(); second.close(); await srunner.cleanup(); await runner.cleanup()
+
+
+@posix
+@pytest.mark.parametrize("protocol", ["responses", "messages"])
+async def test_pac_install_and_first_request(monkeypatch, tls, clean_env, tmp_path, protocol):
+    from afu_context import native_install as n
+    monkeypatch.delenv("AFU_DIRECT", raising=False)
+    monkeypatch.setattr(nr, "macos_system_proxy", lambda: nr.parse_scutil("ProxyAutoConfigEnable : 1"))
+    resolve = socket.getaddrinfo
+
+    def local(host, *args, **kwargs):
+        assert host == HOST
+        return resolve("127.0.0.1", *args, **kwargs)
+
+    runner, port = await start_upstream(tls)
+    monkeypatch.setattr(socket, "getaddrinfo", local)
+    upstream = f"https://{HOST}:{port}/v1"
+    try:
+        check = await asyncio.to_thread(n.verify_network, upstream)
+        assert check["attempts"][0]["reason"] == "pac_unsupported"
+        assert check["route"]["route"] == "direct"
+        n.write(tmp_path / "network-check.json", check)
+        proxy = await LocalProxy(upstream, protocol, 200,
+                                 pac_direct_verified=n.verified_pac_fallback(tmp_path)).start()
+        try:
+            assert proxy.route.kind == "direct"
+            async with aiohttp.ClientSession(trust_env=False) as client:
+                field = "input" if protocol == "responses" else "messages"
+                body = {"model": "m", field: [{"role": "user", "content": "hi"}]}
+                async with client.post(proxy.url + "/" + protocol, json=body) as response:
+                    assert response.status == 200
+            monkeypatch.setenv("HTTPS_PROXY", "http://127.0.0.1:8080")
+            assert proxy.current_route().source == "environment"
+        finally:
+            await proxy.close()
+    finally:
+        await runner.cleanup()
+
+
+@posix
+async def test_pac_without_verified_fallback_requires_repair(monkeypatch, tls, clean_env, tmp_path):
+    from afu_context import native_install as n
+    monkeypatch.delenv("AFU_DIRECT", raising=False)
+    monkeypatch.setattr(nr, "macos_system_proxy", lambda: nr.parse_scutil("ProxyAutoConfigEnable : 1"))
+    upstream = f"https://{HOST}/v1"
+    def offline(*args, **kwargs):
+        raise socket.gaierror(socket.EAI_NONAME, "unreachable in test")
+
+    monkeypatch.setattr(socket, "getaddrinfo", offline)
+    check = await asyncio.to_thread(n.verify_network, upstream, timeout=1)
+    assert check["reason"] == "pac_unsupported" and "HTTPS_PROXY" in check["hint"]
+    n.write(tmp_path / "network-check.json", check)
+    assert not n.verified_pac_fallback(tmp_path)
+    # A direct probe made before PAC was enabled is not a PAC fallback.
+    direct = {"route": "direct", "ok": True, "source": "direct", "reason": "reachable"}
+    n.write(tmp_path / "network-check.json", {"status": "reachable", "route": direct, "attempts": [direct]})
+    assert not n.verified_pac_fallback(tmp_path)
+    rows = []
+    proxy = await LocalProxy(upstream, "responses", 200, log=lambda **row: rows.append(row)).start()
+    try:
+        assert proxy.client is None
+        async with aiohttp.ClientSession(trust_env=False) as client:
+            async with client.post(proxy.url + "/responses", json={}) as response:
+                assert response.status == 502 and "HTTPS_PROXY" in await response.text()
+        assert rows[-1]["reason"] == "pac_unsupported"
+        monkeypatch.setenv("AFU_DIRECT", "1")
+        assert proxy.refresh_route() and proxy.route.kind == "direct"
+    finally:
+        await proxy.close()

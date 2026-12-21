@@ -135,6 +135,7 @@ export function discardReason(reason, lang = 'zh') {
 // Upstream connection failures the gateway classifies (network_route.classify).
 export const NETWORK_REASONS = {
   zh: {
+    pac_unsupported:'无法解析 macOS PAC 自动代理。请配置可用的 HTTPS_PROXY，再运行 afuctx doctor。',
     proxy_unreachable:'代理连不上：确认代理软件在运行，端口没有变化。',
     proxy_timeout:'代理没有及时响应。',
     proxy_auth_required:'代理要求登录（HTTP 407）：把用户名密码写进 HTTPS_PROXY，或在代理里放行。',
@@ -149,6 +150,7 @@ export const NETWORK_REASONS = {
     transport_error:'连接模型服务失败。',
   },
   en: {
+    pac_unsupported:'Cannot evaluate macOS PAC. Set HTTPS_PROXY to an approved proxy and run afuctx doctor.',
     proxy_unreachable:'Proxy not reachable: check that your proxy app is running and its port has not changed.',
     proxy_timeout:'The proxy did not answer in time.',
     proxy_auth_required:'The proxy asks for a login (HTTP 407): put user:password in HTTPS_PROXY or allow this app in the proxy.',

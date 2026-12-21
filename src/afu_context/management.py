@@ -453,6 +453,7 @@ def session_line(s):
 
 REPAIR_HINT = "run: afuctx doctor (or afuctx repair codex --network); afuctx off sends the host straight to the model meanwhile"
 NETWORK_HINTS = {
+    "pac_unsupported": "AFU cannot evaluate macOS PAC; set HTTPS_PROXY to an approved HTTP or SOCKS proxy and " + REPAIR_HINT,
     "proxy_unreachable": "proxy not reachable; check that your proxy app is running, then " + REPAIR_HINT,
     "proxy_timeout": "proxy did not answer in time; " + REPAIR_HINT,
     "proxy_auth_required": "the proxy asks for a login (HTTP 407); put user:password in HTTPS_PROXY or allow this app in the proxy",

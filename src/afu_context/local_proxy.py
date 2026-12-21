@@ -989,6 +989,7 @@ class LocalProxy:
         host_windows=None,
         host_session_windows=None,
         reroute=None,
+        pac_direct_verified=False,
     ):
         if protocol not in ("messages", "responses") or (window is not None and window < 1):
             raise ValueError("invalid proxy configuration")
@@ -1042,6 +1043,7 @@ class LocalProxy:
         # ("direct", "http", "socks") or None. Run in a thread.
         self.reroute = reroute
         self.route_failures = 0
+        self.pac_direct_verified = pac_direct_verified
         self.client = None
         self.runner = None
         self.lifecycle = None
@@ -1091,7 +1093,9 @@ class LocalProxy:
         except ValueError:
             pass
         self.loopback_upstream = loopback
-        self.client = self.session_for(self.current_route())
+        route = self.current_route()
+        if route.kind != "pac":
+            self.client = self.session_for(route)
         app = web.Application(client_max_size=LIMIT)
         app.router.add_route("*", "/{tail:.*}", self.handle)
         self.runner = web.AppRunner(app, access_log=None)
@@ -1113,7 +1117,10 @@ class LocalProxy:
         from .network_route import Route, candidate_routes
         if self.loopback_upstream or os.environ.get("AFU_DIRECT") == "1":
             return Route(None, "direct")
-        return candidate_routes(self.upstream, os.environ, {}, system=self.system_proxy)[0]
+        route = candidate_routes(self.upstream, os.environ, {}, system=self.system_proxy)[0]
+        if route.kind == "pac" and route.source == "system" and self.pac_direct_verified:
+            return Route(None, "direct")
+        return route
 
     @staticmethod
     def system_proxy_now():
@@ -1151,12 +1158,16 @@ class LocalProxy:
     def refresh_route(self):
         """Switch later requests to a changed route; in-flight ones keep theirs."""
         route = self.current_route()
-        if route == getattr(self, "route", None) or self.client is None:
-            return
+        if route.kind == "pac":
+            return False
+        if route == getattr(self, "route", None):
+            return True
         old = self.client
         self.client = self.session_for(route)
         self.emit("network_route_changed", reason=route.kind)
-        asyncio.get_event_loop().call_later(600, lambda: asyncio.ensure_future(old.close()))
+        if old is not None:
+            asyncio.get_event_loop().call_later(600, lambda: asyncio.ensure_future(old.close()))
+        return True
 
     # Failed requests in a row that make the gateway look for another route,
     # and the least time between two such searches.
@@ -1264,8 +1275,6 @@ class LocalProxy:
                 # Refreshed on each such request: retirement waits until the
                 # sender has been quiet for lifecycle.UNTRACKED_GRACE_SECONDS.
                 atomic(lifecycle.root/'untracked-client','unattributed request; retain gateway\n')
-        if not control:
-            self.refresh_route()
         try:
             return await self._handle(request)
         finally:
@@ -1521,6 +1530,11 @@ class LocalProxy:
             return web.json_response({"retiring": retired})
         if ".." in path.split("/") or path.startswith("/") or "\\" in path:
             return web.Response(status=400)
+        if not self.refresh_route():
+            from .management import NETWORK_HINTS
+            self.emit("request_receipt", applied=False, upstream_success=False, reason="pac_unsupported")
+            host = "codex" if self.protocol == "responses" else "claude"
+            return web.Response(status=502, text=NETWORK_HINTS["pac_unsupported"].replace("repair codex", "repair " + host))
         # One fixed configured upstream; this is not a generic/open forward proxy.
         url = self.upstream + "/" + path
         if request.query_string:
