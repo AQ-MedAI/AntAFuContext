@@ -26,8 +26,9 @@ def main():
         "version": version,
         "type": "module",
         "license": "Apache-2.0",
-        "description": "AntAFuContext compaction for DeepSeek Harness 0.2.2",
-        "engines": {"dsh": ">=0.2.2-rc.1 <0.2.3"},
+        "description": "AntAFuContext compaction for DeepSeek Harness 0.2.2 and 0.3.x",
+        # DSH evaluates this with includePrerelease, so exclude the next alpha too.
+        "engines": {"dsh": ">=0.2.2-rc.1 <0.2.3-0 || >=0.3.0-rc.1 <0.4.0-0"},
         "files": [*FILES, "LICENSE"],
         "dsh": {"bundle": {"patch": "./cordis.patch.yml"}},
         # A new scoped package is private (paid) unless published as public.

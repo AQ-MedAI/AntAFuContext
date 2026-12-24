@@ -113,6 +113,10 @@ async def launch(args):
     from .host_command import host_command
     executable = host_command(binary, args.platform, env)
     binary = executable[-1]
+    extra = args.host_args[1:] if args.host_args[:1] == ["--"] else args.host_args
+    if args.platform == "dsh" and extra[:1] == ["plugin"]:
+        child = await asyncio.create_subprocess_exec(*executable, *extra, env=env)
+        return exit_status(await wait_for_host(child))
     if args.platform in ("pi", "dsh"):
         from .diagnostics import state_root
         from .native_install import read
@@ -120,9 +124,6 @@ async def launch(args):
         if read(state_root() / "integrations" / (args.platform + ".json")).get(
             "removed"
         ):
-            extra = (
-                args.host_args[1:] if args.host_args[:1] == ["--"] else args.host_args
-            )
             child = await asyncio.create_subprocess_exec(*executable, *extra, env=env)
             return await child.wait()
     require_model(args.platform, env)
@@ -146,22 +147,13 @@ async def launch(args):
     with ExitStack() as cleanup, tempfile.TemporaryDirectory(prefix="afu-launch-") as folder:
         try:
             patch = Path(folder) / "dsh.patch.yml"
-            extra = (
-                args.host_args[1:] if args.host_args[:1] == ["--"] else args.host_args
-            )
             dsh_ready = True
             if args.platform == "dsh":
-                # Dump composes settings without starting services. Preserve the
-                # user's selected profile/overlays; never print its contents.
-                options = []
-                for i, arg in enumerate(extra):
-                    if arg in ("--profile", "--patch") and i + 1 < len(extra):
-                        options.extend([arg, extra[i + 1]])
-                    elif arg.startswith(("--profile=", "--patch=")):
-                        options.append(arg)
+                from .dsh_web import launcher_args
+                options, app = launcher_args(extra)
                 dump = await asyncio.create_subprocess_exec(
                     *executable,
-                    *options,
+                    *(arg for pair in options for arg in pair),
                     "--dump-config",
                     env=env,
                     stdout=asyncio.subprocess.PIPE,
@@ -173,6 +165,10 @@ async def launch(args):
                     dump.kill()
                     await dump.wait()
                     tree = b""
+                if dump.returncode == 0:
+                    # Dump already initialized the requested template. Repeating
+                    # --from-default-profile would reset the profile again.
+                    extra = [arg for pair in options if pair[0] != "--from-default-profile" for arg in pair] + app
                 if getattr(args, "web_compat", False) and dump.returncode == 0 and b"@deepseek-ai/dsh-web-app" not in tree:
                     print("[AFU] --web-compat only applies to DSH Web profiles; ignored for this profile.", file=sys.stderr)
                 if dump.returncode == 0 and b"@deepseek-ai/dsh-web-app" in tree:

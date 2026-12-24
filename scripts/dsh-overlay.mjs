@@ -88,7 +88,10 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
       // An installed bundle passes its own provider.mjs, which already does.
       if (basename(process.argv[2]) !== 'provider.mjs') {
         module=join(process.argv[3],'provider.mjs');
-        writeFileSync(module, `import {createRequire} from 'node:module';\nimport {pathToFileURL} from 'node:url';\ntry {\n  const host=createRequire(${JSON.stringify(realpathSync(process.argv[4]))});\n  const load=name=>import(pathToFileURL(host.resolve(name)).href);\n  const [basic,llm]=await Promise.all([load('@deepseek-ai/dsh-compaction-basic'),load('@deepseek-ai/dsh-llm')]);\n  globalThis.__afuDshHost={BasicCompactionEngine:basic.BasicCompactionEngine,BlockAssembler:llm.BlockAssembler,createUserMessage:llm.createUserMessage};\n} catch {}\nexport default (await import(${JSON.stringify(pathToFileURL(process.argv[2]).href)})).default;\n`, {mode:0o600});
+        writeFileSync(module, `import {loadDshHost} from ${JSON.stringify(new URL('./dsh-host.mjs',import.meta.url).href)};
+globalThis.__afuDshHost = await loadDshHost(${JSON.stringify(realpathSync(process.argv[4]))});
+export default (await import(${JSON.stringify(pathToFileURL(process.argv[2]).href)})).default;
+`, {mode:0o600});
       }
       try {
         const native=requireHost.resolve('@deepseek-ai/dsh-agent-presets');

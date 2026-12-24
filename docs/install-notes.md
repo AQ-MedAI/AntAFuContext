@@ -18,7 +18,7 @@
 - Claude Code and Codex: start a new session.
 - Pi: the extension loads in new sessions. With Pi **0.84.4**, pass `--provider` and `--model` on the Pi command line.
 - Pi: needs `@earendil-works/pi-coding-agent` 0.84.3 to 1.x; tested with 0.84.4 and 1.5.0. When `~/.pi/agent/extensions/` holds another extension's `index.ts`, Pi loads only that file; AFU then lists its own extension in `settings.json` `extensions` (and removes only that entry on uninstall).
-- DSH: only **0.2.2** is supported (verified with 0.2.2-rc.1). Replace `YOUR_PROFILE` with the profile to integrate, such as `headless` or `web`. You can also use DSH's own plugin command: run `npx antafucontext@beta install dsh --runtime-only` to prepare the runtime, then `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta`. Use one method per profile. To remove AFU from one profile only, run `npx antafucontext@beta remove dsh --profile YOUR_PROFILE`.
+- DSH: **0.2.2 and 0.3.x** are supported (verified with 0.2.2-rc.1 and 0.3.0-rc.5). Replace `YOUR_PROFILE` with the profile to integrate, such as `headless` or `web`. You can also use DSH's own plugin command: run `npx antafucontext@beta install dsh --runtime-only` to prepare the runtime, then `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta`. Use one method per profile. To remove AFU from one profile only, run `npx antafucontext@beta remove dsh --profile YOUR_PROFILE`.
 
 ## After a reboot
 

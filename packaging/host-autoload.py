@@ -99,12 +99,46 @@ def write_owned(file, content, marker):
 # adapters need (Pi below 0.84.3: agent_settled / session_compact_failed /
 # buildContextEntries; DSH 0.1.x: a different session format).
 SUPPORTED = {
-    "pi": {"package": "@earendil-works/pi-coding-agent", "min": (0, 84, 3), "below": (2, 0, 0),
+    "pi": {"package": "@earendil-works/pi-coding-agent", "ranges": [((0, 84, 3), (2, 0, 0))],
            "range": ">=0.84.3 <2", "upgrade": "npm install -g @earendil-works/pi-coding-agent"},
-    "dsh": {"package": "@deepseek-ai/dsh", "min": (0, 2, 2), "below": (0, 2, 3),
-            "range": "0.2.2", "upgrade": "npm install -g @deepseek-ai/dsh@0.2.2-rc.1"},
+    "dsh": {"package": "@deepseek-ai/dsh",
+            "range": ">=0.2.2-rc.1 <0.2.3-0 || >=0.3.0-rc.1 <0.4.0-0",
+            "upgrade": "npm install -g @deepseek-ai/dsh@0.3.0-rc.5"},
 }
 LEGACY_PI_PACKAGE = "@mariozechner/pi-coding-agent"
+
+
+def semver_key(version):
+    """SemVer 2.0 precedence. Build metadata is validated but ignored."""
+    if not isinstance(version, str):
+        return None
+    match = re.fullmatch(
+        r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
+        r"(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?"
+        r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?", version)
+    if not match:
+        return None
+    major, minor, patch, pre = match.groups()
+    identifiers = []
+    for part in pre.split(".") if pre else ():
+        if part.isdigit():
+            if len(part) > 1 and part.startswith("0"):
+                return None
+            identifiers.append((0, len(part), part))
+        else:
+            identifiers.append((1, part))
+    return tuple((len(n), n) for n in (major, minor, patch)), pre is None, identifiers
+
+
+def supported_dsh(version):
+    current = semver_key(version)
+    if current is None:
+        return False
+    for interval in SUPPORTED["dsh"]["range"].split(" || "):
+        lower, upper = interval.split()
+        if semver_key(lower.removeprefix(">=")) <= current < semver_key(upper.removeprefix("<")):
+            return True
+    return False
 
 
 def _version_tuple(text):
@@ -145,8 +179,12 @@ def check_host_version(host):
         raise ValueError(
             f"Pi {version} ({name}) is not supported; AFU needs {spec['package']} {spec['range']}. "
             f"Upgrade with: npm uninstall -g {LEGACY_PI_PACKAGE} && {spec['upgrade']}")
-    current = _version_tuple(version)
-    if current is None or not (spec["min"] <= current < spec["below"]):
+    if host == "dsh":
+        supported = supported_dsh(version)
+    else:
+        current = _version_tuple(version)
+        supported = current is not None and any(low <= current < high for low, high in spec["ranges"])
+    if not supported:
         raise ValueError(
             f"{host} {version} is not supported; AFU needs {spec['package']} {spec['range']}. "
             f"Upgrade with: {spec['upgrade']}")
@@ -263,7 +301,8 @@ def install_dsh(root, platform, adapter, settings, profile, previous):
     config = json.loads(original)
     bundles = config["dsh"]["profile"]["bundles"]
     deps = config.setdefault("dependencies", {})
-    if any(name.split("/")[-1] == "afu-dsh-plugin" for name in deps):
+    if any(name.split("/")[-1] in {"afu-dsh-plugin", "antafucontext-dsh-plugin"}
+           for name in (*deps, *bundles) if isinstance(name, str)):
         raise ValueError("AFU is already installed in this profile with dsh plugin add; remove the plugin first")
     owned_dep = "file:" + str(bundle)
     if is_link(link.parent):
@@ -321,14 +360,8 @@ def install_dsh(root, platform, adapter, settings, profile, previous):
     # Extend the engine the running DSH ships (its session format changes
     # between releases); fall back to AFU's bundled copy if it cannot be found.
     content += (
-        "import {createRequire} from 'node:module';\n"
-        "import {pathToFileURL} from 'node:url';\n"
-        "try {\n"
-        "  const host=createRequire(" + json.dumps(str(binary)) + ");\n"
-        "  const load=name=>import(pathToFileURL(host.resolve(name)).href);\n"
-        "  const [basic,llm]=await Promise.all([load('@deepseek-ai/dsh-compaction-basic'),load('@deepseek-ai/dsh-llm')]);\n"
-        "  globalThis.__afuDshHost={BasicCompactionEngine:basic.BasicCompactionEngine,BlockAssembler:llm.BlockAssembler,createUserMessage:llm.createUserMessage};\n"
-        "} catch {}\n"
+        "import {loadDshHost} from " + json.dumps((platform / "scripts/dsh-host.mjs").as_uri()) + ";\n"
+        "globalThis.__afuDshHost = await loadDshHost(process.argv[1], " + json.dumps(str(binary)) + ");\n"
         "export default (await import(" + json.dumps(adapter.as_uri()) + ")).default;\n"
     )
     write_owned(entry, content, marker)
@@ -338,16 +371,19 @@ def install_dsh(root, platform, adapter, settings, profile, previous):
                 + "export * from " + json.dumps((Path(adapter).parent / "commands.js").as_uri()) + ";\n"
                 + "export { default } from " + json.dumps((Path(adapter).parent / "commands.js").as_uri()) + ";\n",
                 marker)
-    if not link.exists():
+    created_link = not link.exists()
+    if created_link:
         link.parent.mkdir(parents=True, exist_ok=True)
         link_directory(link, bundle)
     if bundle_name not in bundles:
         bundles.append(bundle_name)
         deps[bundle_name] = owned_dep
-        if manifest.read_text(encoding="utf-8" if WINDOWS() else None) != original:
-            raise ValueError("Concurrent DSH configuration change")
-        fs.write(manifest, config)
+        written = False
         try:
+            if manifest.read_text(encoding="utf-8" if WINDOWS() else None) != original:
+                raise ValueError("Concurrent DSH configuration change")
+            fs.write(manifest, config)
+            written = True
             composed = run(*command, "--profile", profile, "--dump-config")
             # The composed tree may print paths with either separator.
             flat = composed.replace("\\\\", "/").replace("\\", "/")
@@ -357,8 +393,12 @@ def install_dsh(root, platform, adapter, settings, profile, previous):
             ):
                 raise ValueError("DSH did not resolve the AFU provider")
         except Exception:
-            if fs.read(manifest) == config:
-                fs.atomic(manifest, original)
+            try:
+                if written and fs.read(manifest) == config:
+                    fs.atomic(manifest, original)
+            finally:
+                if created_link and is_link(link) and link.resolve() == bundle.resolve():
+                    unlink_directory(link)
             raise
     return {"manifest": str(manifest), "bundle": str(bundle), "name": bundle_name}
 

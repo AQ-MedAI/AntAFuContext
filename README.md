@@ -65,14 +65,14 @@ Start with a working host that can already send a message, plus npm, Node.js **2
 | <a id="afu-claude"></a>Claude Code | macOS / Linux | `npx antafucontext@beta install claude` | `claude` |  |
 | <a id="afu-codex"></a>Codex CLI | macOS / Linux | `npx antafucontext@beta install codex` | `codex` |  |
 | <a id="afu-pi"></a>Pi | macOS / Linux | `npx antafucontext@beta install pi` | `pi` | 0.84.4, 1.5.0 |
-| <a id="afu-dsh"></a>DSH | macOS / Linux | **Direct install**<br>`npx antafucontext@beta install dsh --profile YOUR_PROFILE`<br>**Or use the DSH plugin manager, in order**<br>① `npx antafucontext@beta install dsh --runtime-only`<br>② `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 |
+| <a id="afu-dsh"></a>DSH | macOS / Linux | **Direct install**<br>`npx antafucontext@beta install dsh --profile YOUR_PROFILE`<br>**Or use the DSH plugin manager, in order**<br>① `npx antafucontext@beta install dsh --runtime-only`<br>② `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 / 0.3.0-rc.5 |
 | Codex CLI | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install codex` | `codex` | Awaiting hardware testing |
 | Pi | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install pi` | `pi` | Awaiting hardware testing |
 | DSH | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | Awaiting hardware testing |
 
 - **macOS / Linux**: Supports Apple Silicon Macs and x64 Linux. Start a new session after installation.
 - **Windows¹**: Available in preview and awaiting testing on Windows hardware. The stable release will support Codex CLI, Pi and DSH.
-- **DSH**: Supports **0.2.2**. On a version mismatch, the installer prints the upgrade command and preserves your configuration.
+- **DSH**: Supports **0.2.2 and 0.3.x**. On a version mismatch, the installer prints the upgrade command and preserves your configuration.
 - **Installation notes**: See the [installation guide](docs/install-notes.md) for platform validation, versions, registries, startup after reboot, Pi and DSH options, and known issues.
 
 <details>

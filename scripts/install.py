@@ -115,9 +115,8 @@ def main():
             ignore=shutil.ignore_patterns("node_modules", "src", "*.map"),
         )
         (generation / "scripts").mkdir()
-        shutil.copy2(
-            root / "scripts/dsh-overlay.mjs", generation / "scripts/dsh-overlay.mjs"
-        )
+        for script in ("dsh-overlay.mjs", "dsh-host.mjs", "dsh-presets.mjs", "dsh-web-probe.mjs"):
+            shutil.copy2(root / "scripts" / script, generation / "scripts" / script)
         shutil.copy2(root / "package.json", generation / "package.json")
         shutil.copy2(root / "package-lock.json", generation / "package-lock.json")
         subprocess.run(

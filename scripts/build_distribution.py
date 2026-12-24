@@ -94,6 +94,7 @@ def main():
             shutil.copy2(ROOT / "packaging/locks" / host / name, target / name)
     (out / "bin/afu.mjs").chmod(0o755)
     (out / "scripts").mkdir()
+    shutil.copy2(ROOT / "scripts/dsh-host.mjs", out / "scripts/dsh-host.mjs")
     shutil.copy2(ROOT / "scripts/dsh-overlay.mjs", out / "scripts/dsh-overlay.mjs")
     shutil.copy2(ROOT / "scripts/dsh-presets.mjs", out / "scripts/dsh-presets.mjs")
     shutil.copy2(ROOT / "scripts/dsh-web-probe.mjs", out / "scripts/dsh-web-probe.mjs")
