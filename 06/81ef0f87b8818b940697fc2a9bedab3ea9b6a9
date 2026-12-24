@@ -1,0 +1,65 @@
+README.md
+  s_cc2bf8551d9c61::t_ed3f37ad954ab7 68,75
+README.zh-CN.md
+  s_cc2bf8551d9c61::t_9b75c5c9124d58 68,75
+docs/install-notes.md
+  s_cc2bf8551d9c61::t_af7c2f8ebbfb82 21
+docs/install-notes.zh-CN.md
+  s_cc2bf8551d9c61::t_197b2fa93c8857 21
+package-lock.json
+  s_cc2bf8551d9c61::t_83508601788d8f 2386-2389
+packaging/README.md
+  s_cc2bf8551d9c61::t_2e47ae50a6c153 28,35-36
+packaging/README.zh-CN.md
+  s_cc2bf8551d9c61::t_698736acafc1d2 28,35-36
+packaging/dsh-plugin/provider.mjs
+  s_cc2bf8551d9c61::t_2875649eeedda4 2-3,13-14,24-35
+packaging/host-autoload.py
+  s_cc2bf8551d9c61::t_299ce156417856 102,104-106,111-143,182-187,304-305,363-364,374-375,381,383-386,396-401
+scripts/build_distribution.py
+  s_cc2bf8551d9c61::t_24e3d079ccb39c 97
+scripts/build_dsh_plugin.py
+  s_cc2bf8551d9c61::t_a7cee42ac39db2 29-31
+scripts/dsh-host.mjs
+  s_cc2bf8551d9c61::t_91db904075b29f 1-22
+scripts/dsh-overlay.mjs
+  s_cc2bf8551d9c61::t_d34d2a863e7fc2 91-94
+scripts/dsh-web-probe.mjs
+  s_cc2bf8551d9c61::t_d2767b8549cba5 12-22
+scripts/install.py
+  s_cc2bf8551d9c61::t_f0f4180f4d473a 118-119
+scripts/smoke_dsh.py
+  s_cc2bf8551d9c61::t_263b05704029fd 4,12-38,48,84,108,127-128,133,135,138,140-165,167,170-173,180,186
+src/afu_context/dsh_web.py
+  s_cc2bf8551d9c61::t_63d53c517b8ecd 10-30,32,52-54
+src/afu_context/local_cli.py
+  s_cc2bf8551d9c61::t_a8b6f9bfaf60a9 116-119,152-153,156,168-171
+src/afu_host_integrations/dsh/package.json
+  s_cc2bf8551d9c61::t_b4a97972ed8391 37-40
+src/afu_host_integrations/dsh/src/index.ts
+  s_cc2bf8551d9c61::t_d20790a636182a 37,42-57,486
+tests/dsh-host.test.mjs
+  s_cc2bf8551d9c61::t_326142f8c660a7 1-112
+tests/test_dsh_install.py
+  s_cc2bf8551d9c61::t_460ae6e4f5ba3b 1-102
+tests/test_dsh_launch.py
+  s_cc2bf8551d9c61::t_d38e482d81800a 1-81
+tests/test_host_support.py
+  s_cc2bf8551d9c61::t_2c213863d99edc 39-54,66-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "0681ef0f87b8818b940697fc2a9bedab3ea9b6a9",
+  "prompts": {},
+  "sessions": {
+    "s_cc2bf8551d9c61": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "cdd1e0aa-7718-4151-8dd2-31335eee6182",
+        "model": "glink/GLM-5.4-SPOT:glink_domestic"
+      },
+      "human_author": "玄琛 <xuanchen.yt@alibaba-inc.com>"
+    }
+  }
+}
