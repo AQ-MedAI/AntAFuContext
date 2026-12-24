@@ -18,7 +18,7 @@
 - Claude Code 和 Codex：安装后新开会话。
 - Pi：扩展在新开的会话里自动加载。Pi **0.84.4** 可直接传 `--provider` 和 `--model`。
 - Pi：需要 `@earendil-works/pi-coding-agent` 0.84.3 到 1.x，已实测 0.84.4 和 1.5.0。如果 `~/.pi/agent/extensions/` 里已有别的扩展的 `index.ts`，Pi 只会加载它；AFU 安装时会把自己的扩展路径加到 `settings.json` 的 `extensions` 里（卸载时只删这一项）。
-- DSH：仅支持 **0.2.2**（已验证 0.2.2-rc.1）。把 `YOUR_PROFILE` 换成要接入的 profile，例如 `headless` 或 `web`。也可以用 DSH 自己的插件命令安装：先运行 `npx antafucontext@beta install dsh --runtime-only` 准备运行时，再运行 `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta`。同一 profile 只能用其中一种方式。 仅移除某个 profile 时运行 `npx antafucontext@beta remove dsh --profile YOUR_PROFILE`。
+- DSH：支持 **0.2.2 和 0.3.x**（已验证 0.2.2-rc.1 和 0.3.0-rc.5）。把 `YOUR_PROFILE` 换成要接入的 profile，例如 `headless` 或 `web`。也可以用 DSH 自己的插件命令安装：先运行 `npx antafucontext@beta install dsh --runtime-only` 准备运行时，再运行 `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta`。同一 profile 只能用其中一种方式。 仅移除某个 profile 时运行 `npx antafucontext@beta remove dsh --profile YOUR_PROFILE`。
 
 ## 重启后
 

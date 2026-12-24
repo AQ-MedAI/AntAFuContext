@@ -34,14 +34,27 @@ import {
  * tests) the bundled packages are used.
  */
 interface DshHostModules {
+  version?: string;
   BasicCompactionEngine?: typeof BundledBasicCompactionEngine;
   BlockAssembler?: typeof BundledBlockAssembler;
   createUserMessage?: typeof bundledCreateUserMessage;
 }
-const hostModules = ((globalThis as { __afuDshHost?: DshHostModules }).__afuDshHost) ?? {};
-const BasicCompactionEngine = typeof hostModules.BasicCompactionEngine === "function" ? hostModules.BasicCompactionEngine : BundledBasicCompactionEngine;
-const BlockAssembler = typeof hostModules.BlockAssembler === "function" ? hostModules.BlockAssembler : BundledBlockAssembler;
-const createUserMessage = typeof hostModules.createUserMessage === "function" ? hostModules.createUserMessage : bundledCreateUserMessage;
+const host = (globalThis as { __afuDshHost?: DshHostModules }).__afuDshHost;
+const hostModules = typeof host?.BasicCompactionEngine === "function"
+  && typeof host.BlockAssembler === "function" && typeof host.createUserMessage === "function"
+  ? {
+      version: host.version,
+      BasicCompactionEngine: host.BasicCompactionEngine,
+      BlockAssembler: host.BlockAssembler,
+      createUserMessage: host.createUserMessage,
+    }
+  : {
+      version: undefined,
+      BasicCompactionEngine: BundledBasicCompactionEngine,
+      BlockAssembler: BundledBlockAssembler,
+      createUserMessage: bundledCreateUserMessage,
+    };
+const { BasicCompactionEngine, BlockAssembler, createUserMessage } = hostModules;
 
 type DshSession = Agent["session"];
 type DshSessionSeq = DshSession["surface"]["nodes"][number];
@@ -470,7 +483,7 @@ export function dshMessagesToRequest(
         preserve_atomic_units: true,
         loss_tolerance: "low",
       },
-      runtime_version: "0.2.2-rc.1",
+      runtime_version: hostModules.version || "0.2.2-rc.1",
       query_aware: false,
       host_owns_compaction_transaction: true,
     },

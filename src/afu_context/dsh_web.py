@@ -7,12 +7,29 @@ from contextlib import contextmanager
 from pathlib import Path
 
 
+def launcher_args(args):
+    """Split DSH's leading launcher options from the opaque application argv."""
+    options = []
+    i = 0
+    if args and not args[0].startswith("-") and args[0] != "plugin":
+        options.append(("--profile", args[0]))
+        i += 1
+    while i < len(args):
+        key, equals, value = args[i].partition("=")
+        if key not in ("--profile", "--patch", "--from-default-profile"):
+            break
+        if not equals:
+            if i + 1 == len(args):
+                break
+            i += 1
+            value = args[i]
+        options.append((key, value))
+        i += 1
+    return options, args[i:]
+
+
 def profile_name(args):
-    name = "web"
-    for i, arg in enumerate(args):
-        if arg == "--profile" and i + 1 < len(args): name = args[i + 1]
-        elif arg.startswith("--profile="): name = arg.split("=", 1)[1]
-    return name
+    return dict(launcher_args(args)[0]).get("--profile", "web")
 
 
 @contextmanager
@@ -32,11 +49,6 @@ def compatibility_profile(original, args):
         # Detach a copied symlink before writing so its source is never changed.
         manifest.unlink()
         manifest.write_text(json.dumps(data) + "\n")
-        extra = []
-        skip = False
-        for arg in args:
-            if skip: skip = False; continue
-            if arg == "--profile": skip = True; continue
-            if arg.startswith("--profile="): continue
-            extra.append(arg)
-        yield ["--profile", target.name, *extra]
+        options, app = launcher_args(args)
+        patches = [arg for pair in options if pair[0] == "--patch" for arg in pair]
+        yield ["--profile", target.name, *patches, *app]

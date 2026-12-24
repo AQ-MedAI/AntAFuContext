@@ -65,14 +65,14 @@ AntAFuContext 为 Claude Code、Codex CLI、Pi 和 DeepSeek Harness（DSH）等 
 | <a id="afu-claude"></a>Claude Code | macOS / Linux | `npx antafucontext@beta install claude` | `claude` |  |
 | <a id="afu-codex"></a>Codex CLI | macOS / Linux | `npx antafucontext@beta install codex` | `codex` |  |
 | <a id="afu-pi"></a>Pi | macOS / Linux | `npx antafucontext@beta install pi` | `pi` | 0.84.4、1.5.0 |
-| <a id="afu-dsh"></a>DSH | macOS / Linux | **直接安装**<br>`npx antafucontext@beta install dsh --profile YOUR_PROFILE`<br>**或使用 DSH 插件命令，依次执行**<br>① `npx antafucontext@beta install dsh --runtime-only`<br>② `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 |
+| <a id="afu-dsh"></a>DSH | macOS / Linux | **直接安装**<br>`npx antafucontext@beta install dsh --profile YOUR_PROFILE`<br>**或使用 DSH 插件命令，依次执行**<br>① `npx antafucontext@beta install dsh --runtime-only`<br>② `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 / 0.3.0-rc.5 |
 | Codex CLI | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install codex` | `codex` | 待实机验证 |
 | Pi | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install pi` | `pi` | 待实机验证 |
 | DSH | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 待实机验证 |
 
 - **macOS / Linux**：支持 Apple Silicon Mac 和 x64 Linux。安装后新开会话即可。
 - **Windows¹**：当前为预览版，尚未完成实机测试。正式版将支持 Codex CLI、Pi 和 DSH。
-- **DSH**：支持 **0.2.2**。版本不匹配时，安装器会提示升级命令并保留现有配置。
+- **DSH**：支持 **0.2.2 和 0.3.x**。版本不匹配时，安装器会提示升级命令并保留现有配置。
 - **安装说明**：平台验证范围、版本与镜像、重启后的启动方式、Pi / DSH 参数和已知问题，见[安装指南](docs/install-notes.zh-CN.md)。
 
 <details>

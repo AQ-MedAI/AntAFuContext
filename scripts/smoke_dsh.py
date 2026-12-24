@@ -1,12 +1,39 @@
 """Exercise the real DSH CLI and AFU service overlay against a local model fixture.
 
 The fixture serves the DeepSeek Messages API (Anthropic-style /v1/messages
-plus /models), which DSH 0.2.x headless uses; AFU's own summary request
+plus /models), which DSH headless uses; AFU's own summary request
 arrives on the same route through DSH's ctx.llm."""
 
 import asyncio, json, os, tempfile, shutil
 from pathlib import Path
 from aiohttp import web
+
+
+def json_rows(data):
+    for line in data.splitlines():
+        try:
+            row = json.loads(line)
+        except (ValueError, UnicodeError):
+            continue
+        if isinstance(row, dict):
+            yield row
+
+
+def session_id(data):
+    return next((row["sessionId"] for row in json_rows(data)
+                 if row.get("type") == "session" and isinstance(row.get("sessionId"), str)
+                 and row["sessionId"]), None)
+
+
+def host_version(binary):
+    for parent in Path(binary).resolve().parents:
+        try:
+            package = json.loads((parent / "package.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if package.get("name") == "@deepseek-ai/dsh":
+            return package.get("version")
+    return "unknown"
 
 
 async def main():
@@ -18,7 +45,7 @@ async def main():
         return
 
     async def model(req):
-        """A DeepSeek Messages (Anthropic-style) fixture: DSH 0.2.2 headless speaks this API."""
+        """A DeepSeek Messages (Anthropic-style) fixture: DSH headless speaks this API."""
         b = await req.json()
         stream = bool(b.get("stream"))
         calls.append({"stream": stream, "model": b.get("model")})
@@ -54,7 +81,7 @@ async def main():
     await site.start()
     url = f"http://127.0.0.1:{site._server.sockets[0].getsockname()[1]}/v1"
     try:
-        with tempfile.TemporaryDirectory(prefix="afu-public-pi-") as folder:
+        with tempfile.TemporaryDirectory(prefix="afu-public-dsh-") as folder:
             d = Path(folder)
             (d / "models.json").write_text(
                 json.dumps(
@@ -78,14 +105,13 @@ async def main():
             )
             env = {
                 "HOME": folder,
+                "TMPDIR": folder,
                 "PATH": os.environ["PATH"],
                 "PI_CODING_AGENT_DIR": folder,
                 "OPENAI_API_KEY": "fixture",
                 "OPENAI_BASE_URL": url,
                 "OPENAI_MODEL": "deepseek-v4-flash",
                 "AFU_STATE_DIR": str(d / "state"),
-                "AFU_CONTEXT_WINDOW": "200",
-                "AFU_TRIGGER_RATIO": "0.1",
                 "TERM": "dumb",
             }
             env.update(
@@ -98,47 +124,66 @@ async def main():
             if os.environ.get("AFU_TEST_LAUNCHER"):
                 env.pop("AFU_INSTALL_ROOT")
             env["PATH"] = str(Path(binary).absolute().parent) + os.pathsep + env["PATH"]
+            pressure = d / "pressure.yml"
+            pressure.write_text("- id: compaction-basic\n  config: {thresholdRatio: 0.025, retainTokens: 0}\n")
             argv = [
                 os.environ.get("AFU_TEST_LAUNCHER", str(root / ".venv/bin/afu")),
                 "dsh",
                 "--context-window",
-                "200",
+                "200000",
                 "--ratio",
-                "0.1",
+                "0.01",
                 "--",
-                "--profile",
                 "headless",
-                "Reply fixture OK. " + ("Retain constraints. " * 50),
+                "--patch", str(pressure), "--json",
             ]
-            p = await asyncio.create_subprocess_exec(
-                *argv,
-                env=env,
-                cwd=folder,
-                stdin=asyncio.subprocess.DEVNULL,
-                stdout=asyncio.subprocess.PIPE,
-                stderr=asyncio.subprocess.PIPE,
-            )
-            try:
-                out, err = await asyncio.wait_for(p.communicate(), 45)
-            except asyncio.TimeoutError:
-                p.kill()
-                out, err = await p.communicate()
+
+            async def turn(*args, task=None):
+                p = await asyncio.create_subprocess_exec(
+                    *argv, *args, env=env, cwd=folder,
+                    stdin=asyncio.subprocess.PIPE if task else asyncio.subprocess.DEVNULL,
+                    stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+                )
+                try:
+                    out, err = await asyncio.wait_for(p.communicate(task), 60)
+                except asyncio.TimeoutError:
+                    p.kill()
+                    out, err = await p.communicate()
+                return p, out, err
+
+            # Resume a real session above DSH's pressure threshold. A single
+            # successful reply can also come from native fallback.
+            p, out, err = await turn("-", task=b"Reply fixture OK. " + b"Retain constraints. " * 12000)
+            session = session_id(out) if p.returncode == 0 else None
+            if session:
+                p, out, err = await turn("--session-id", session, "Repeat the answer.")
+            elif p.returncode == 0:
+                err += b"\nNo sessionId in DSH headless output"
+            rows = [row
+                    for path in (d / "state/logs").glob("events-dsh-adapter-*.jsonl")
+                    for row in json_rows(path.read_bytes()) if "event" in row and "time" in row]
+            events = [row["event"] for row in sorted(rows, key=lambda row: row["time"])]
             passed = (
-                p.returncode == 0
+                session is not None and p.returncode == 0
                 and b"fixture OK" in out
                 and any(c["stream"] for c in calls)
-                # DSH 0.2.x routes to its own DeepSeek catalog entry.
+                and "runtime_started" in events
+                and "summary_ready" in events
+                and "summary_applied" in events
+                and any(row["event"] == "request_receipt" and row.get("applied") for row in rows)
                 and all(str(c["model"]).startswith("deepseek") for c in calls)
             )
             print(
                 json.dumps(
                     {
                         "host": "dsh",
+                        "host_version": host_version(binary),
                         "status": "passed"
                         if passed
                         else "failed",
                         "exit_code": p.returncode,
                         "calls": calls,
+                        "adapter_events": events,
                         "output_tail": out.decode(errors="replace")[-600:],
                         "error_tail": err.decode(errors="replace")[-3500:],
                     }

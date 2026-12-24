@@ -25,12 +25,14 @@ npm 上的 beta 版本为 **0.1.2-beta**。 [更新日志](https://unpkg.com/ant
 | <a id="afu-claude"></a>Claude Code | macOS / Linux | `npx antafucontext@beta install claude` | `claude` | 2.1.293 |
 | <a id="afu-codex"></a>Codex CLI | macOS / Linux | `npx antafucontext@beta install codex` | `codex` | 0.153.4 |
 | <a id="afu-pi"></a>Pi | macOS / Linux | `npx antafucontext@beta install pi` | `pi` | 0.84.4、1.5.0 |
-| <a id="afu-dsh"></a>DSH | macOS / Linux | `npx antafucontext@beta install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 |
+| <a id="afu-dsh"></a>DSH | macOS / Linux | `npx antafucontext@beta install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 / 0.3.0-rc.5 |
 | Codex CLI | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install codex` | `codex` | 预览，未实测，下一版本正式提供 |
 | Pi | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install pi` | `pi` | 预览，未实测，下一版本正式提供 |
 | DSH | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 预览，未实测，下一版本正式提供 |
 
 支持 macOS（Apple Silicon）和 x64 Linux；安装后新开会话即可。
+
+DSH 支持 **0.2.2 和 0.3.x**。请把 `YOUR_PROFILE` 换成使用的 profile，例如 `headless` 或 `web`。
 
 ¹ Windows：Codex CLI、Pi、DSH 已实现，但尚未在 Windows 实机测试，本版本仅供预览，下一版本正式提供。请在 PowerShell 中执行，命令里的 `npx.cmd` 和包名两侧的双引号都不能省。Claude Code 暂不支持 Windows。
 

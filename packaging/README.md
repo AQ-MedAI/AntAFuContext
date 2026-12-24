@@ -25,12 +25,14 @@ Install and sign in to your host first. You need npm, Node.js **22.19+ (22.x) or
 | <a id="afu-claude"></a>Claude Code | macOS / Linux | `npx antafucontext@beta install claude` | `claude` | 2.1.293 |
 | <a id="afu-codex"></a>Codex CLI | macOS / Linux | `npx antafucontext@beta install codex` | `codex` | 0.153.4 |
 | <a id="afu-pi"></a>Pi | macOS / Linux | `npx antafucontext@beta install pi` | `pi` | 0.84.4, 1.5.0 |
-| <a id="afu-dsh"></a>DSH | macOS / Linux | `npx antafucontext@beta install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 |
+| <a id="afu-dsh"></a>DSH | macOS / Linux | `npx antafucontext@beta install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 / 0.3.0-rc.5 |
 | Codex CLI | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install codex` | `codex` | preview, not yet tested; official in the next release |
 | Pi | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install pi` | `pi` | preview, not yet tested; official in the next release |
 | DSH | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | preview, not yet tested; official in the next release |
 
 Supported on macOS (Apple Silicon) and Linux x64. Start a new session after installing.
+
+DSH supports **0.2.2 and 0.3.x**. Replace `YOUR_PROFILE` with the profile you use, such as `headless` or `web`.
 
 ¹ Windows: Codex CLI, Pi and DSH are implemented but not yet tested on Windows hardware; this release is a preview, and Windows support becomes official in the next release. Run the commands in PowerShell; `npx.cmd` and the quotes around the package name are required there. Claude Code on Windows is not supported yet.
 
