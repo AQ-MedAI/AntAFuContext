@@ -1,0 +1,67 @@
+CHANGELOG.md
+  s_cc2bf8551d9c61::t_39e951a31362de 3-24
+README.md
+  s_cc2bf8551d9c61::t_abfe46c0e696ca 14,39,68,74-75,78-92,143
+README.zh-CN.md
+  s_cc2bf8551d9c61::t_dec91f0557a7e0 14,39,68,74-75,78-92,143
+docs/install-notes.md
+  s_cc2bf8551d9c61::t_ffd81793b4fd21 21-23
+docs/install-notes.zh-CN.md
+  s_cc2bf8551d9c61::t_5549c06a2e000d 21-23
+package-lock.json
+  s_cc2bf8551d9c61::t_ae14f7b94d0e22 3,9,2386-2389
+package.json
+  s_cc2bf8551d9c61::t_e4f09389d92a66 3
+packaging/README.md
+  s_cc2bf8551d9c61::t_307a20f5a43e23 3,19,28-31,35,37,39-54,64,142,146,169,171
+packaging/README.zh-CN.md
+  s_cc2bf8551d9c61::t_266034ac14dd36 3,19,21,28-31,35,37,39-54,64,142,146,169,171
+packaging/dsh-plugin/README.md
+  s_cc2bf8551d9c61::t_840f1d092178c6 1-22
+packaging/dsh-plugin/README.zh-CN.md
+  s_cc2bf8551d9c61::t_7d5f7e663eb1ba 1-22
+packaging/dsh-plugin/provider.mjs
+  s_cc2bf8551d9c61::t_13f64a9b6d9b9b 7-9
+packaging/host-autoload.py
+  s_cc2bf8551d9c61::t_294e6019da6a38 98-99,103,134,142-143,148-149
+pyproject.toml
+  s_cc2bf8551d9c61::t_af4a842e397733 7
+scripts/build_dsh_plugin.py
+  s_cc2bf8551d9c61::t_dd8ebf0ecd63b4 9,29
+scripts/dsh-host.mjs
+  s_cc2bf8551d9c61::t_4a2f80ef50aaa4 5,11-17
+scripts/smoke_dsh.py
+  s_cc2bf8551d9c61::t_4d2983369a3f5d 11-12,55-61,134-147,149-152,182,184-186,192-194,198,200-201,203-206,218-219
+src/afu_context/diagnostics.py
+  s_cc2bf8551d9c61::t_3108ef3ba47163 137
+src/afu_host_integrations/dsh/package.json
+  s_cc2bf8551d9c61::t_52e87b2e0b8243 37-40
+src/afu_host_integrations/dsh/src/index.ts
+  s_cc2bf8551d9c61::t_90e20363b884a8 33-34,43-44,47,52-58,488,683-698
+tests/dsh-host.test.mjs
+  s_cc2bf8551d9c61::t_db0dd649917fe9 64,67-96,106
+tests/dsh-overlay.test.mjs
+  s_cc2bf8551d9c61::t_5b26827ca3ba99 41-42
+tests/test_dsh_install.py
+  s_cc2bf8551d9c61::t_071541971c452c 98-99,103-114
+tests/test_host_support.py
+  s_cc2bf8551d9c61::t_d88e5b639763b2 48-59,65-83,85-87,90
+uv.lock
+  s_cc2bf8551d9c61::t_ece3157600f90c 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "fd1c48516cb405e06bb5950ebf8152a61a101025",
+  "prompts": {},
+  "sessions": {
+    "s_cc2bf8551d9c61": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "cdd1e0aa-7718-4151-8dd2-31335eee6182",
+        "model": "glink/GLM-5.4-SPOT:glink_domestic"
+      },
+      "human_author": "玄琛 <xuanchen.yt@alibaba-inc.com>"
+    }
+  }
+}
