@@ -18,7 +18,9 @@
 - Claude Code and Codex: start a new session.
 - Pi: the extension loads in new sessions. With Pi **0.84.4**, pass `--provider` and `--model` on the Pi command line.
 - Pi: needs `@earendil-works/pi-coding-agent` 0.84.3 to 1.x; tested with 0.84.4 and 1.5.0. When `~/.pi/agent/extensions/` holds another extension's `index.ts`, Pi loads only that file; AFU then lists its own extension in `settings.json` `extensions` (and removes only that entry on uninstall).
-- DSH: **0.2.2 and 0.3.x** are supported (verified with 0.2.2-rc.1 and 0.3.0-rc.5). Replace `YOUR_PROFILE` with the profile to integrate, such as `headless` or `web`. You can also use DSH's own plugin command: run `npx antafucontext@beta install dsh --runtime-only` to prepare the runtime, then `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta`. Use one method per profile. To remove AFU from one profile only, run `npx antafucontext@beta remove dsh --profile YOUR_PROFILE`.
+- DSH: The installer does not enforce a DSH version range. We tested 0.2.2-rc.1, 0.3.0-rc.5 and 0.4.0-rc.1. If the native engine lacks the required hooks, AFU warns and leaves compaction to DSH. DSH 0.4.0-rc.1 requires Node.js `^24.22.3 || >=26.13.1`. Replace `YOUR_PROFILE` with the profile to integrate, such as `headless` or `web`. You can also use DSH's own plugin command: run `npx antafucontext@beta install dsh --runtime-only` to prepare the runtime, then `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta`. Use one method per profile.
+  - To upgrade, run `afuctx update`. For the standalone plugin, also repeat the `dsh plugin` command above for each profile using the plugin. Restart DSH after upgrading.
+  - To remove AFU from one profile, run `npx antafucontext@beta remove dsh --profile YOUR_PROFILE` for a direct install or `dsh plugin --profile YOUR_PROFILE remove antafucontext-dsh-plugin` for the standalone plugin.
 
 ## After a reboot
 

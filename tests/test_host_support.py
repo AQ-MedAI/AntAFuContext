@@ -34,24 +34,6 @@ def fake_host(tmp_path, monkeypatch, host, package, version):
     ("pi", "@earendil-works/pi-coding-agent", "0.84.2", False),
     ("pi", "@earendil-works/pi-coding-agent", "2.0.0", False),
     ("pi", "@mariozechner/pi-coding-agent", "0.64.0", False),
-    ("dsh", "@deepseek-ai/dsh", "0.2.2-rc.1", True),
-    ("dsh", "@deepseek-ai/dsh", "0.1.2-rc.1", False),
-    ("dsh", "@deepseek-ai/dsh", "0.2.3-alpha.1", False),
-    ("dsh", "@deepseek-ai/dsh", "0.3.0-alpha.1", False),
-    ("dsh", "@deepseek-ai/dsh", "0.3.0-rc.1", True),
-    ("dsh", "@deepseek-ai/dsh", "0.3.0-rc.5", True),
-    ("dsh", "@deepseek-ai/dsh", "0.3.0", True),
-    ("dsh", "@deepseek-ai/dsh", "0.3.9", True),
-    ("dsh", "@deepseek-ai/dsh", "0.4.0-alpha.1", False),
-    *[("dsh", "@deepseek-ai/dsh", version, False) for version in (
-        "0.3.0foo", "0.3.0.1", "0.3.1-", "0.2.1", "0.2.2-alpha.1", "0.2.2-rc.0",
-        "0.2.3-rc.1", "0.4.0-rc.1", "0.4.0", "0.3.0-rc.01", "0.3.01", "0.3.1+",
-        "0.3.0-rc.0.9", "0.3.1-alpha..1", "0.3.0-rc", "0.3.1\n",
-    )],
-    *[("dsh", "@deepseek-ai/dsh", version, True) for version in (
-        "0.3.0-rc.1.1", "0.3.10", "0.3.1-alpha.0", "0.2.2", "0.3.0-rc.1+build.01",
-        "0.3.0-rc.beta", "0.3.0-z", "0.3.0-rc.10",
-    )],
 ])
 def test_host_version_gate(tmp_path, monkeypatch, host, package, version, ok):
     fake_host(tmp_path, monkeypatch, host, package, version)
@@ -63,20 +45,49 @@ def test_host_version_gate(tmp_path, monkeypatch, host, package, version, ok):
         assert "npm install -g" in str(error.value)
 
 
-def test_dsh_ranges_match_plugin_and_lock(tmp_path):
+@pytest.mark.skipif(os.name == "nt", reason="symlinked npm bin")
+@pytest.mark.parametrize("version", [
+    "0.1.2-rc.1", "0.2.2-rc.1", "0.3.0-rc.5", "0.4.0-alpha.1", "0.4.0-rc.1",
+    "0.4.0", "0.5.0-rc.1", "1.0.0", "custom-build", None,
+])
+def test_dsh_version_is_diagnostic_only(tmp_path, monkeypatch, version):
+    fake_host(tmp_path, monkeypatch, "dsh", "@deepseek-ai/dsh", version)
+    assert ha.check_host_version("dsh") == version
+
+
+@pytest.fixture
+def dsh_plugin_package(tmp_path):
     import subprocess
     import sys
     root = Path(__file__).resolve().parents[1]
     plugin = tmp_path / "plugin"
     subprocess.run([sys.executable, root / "scripts/build_dsh_plugin.py", "--out", plugin], check=True)
-    expected = ">=0.2.2-rc.1 <0.2.3-0 || >=0.3.0-rc.1 <0.4.0-0"
-    assert json.loads((plugin / "package.json").read_text())["engines"]["dsh"] == expected
-    assert ha.SUPPORTED["dsh"]["range"] == expected
+    return plugin
+
+
+def test_dsh_plugin_includes_installation_guides(dsh_plugin_package):
+    plugin = dsh_plugin_package
+    manifest = json.loads((plugin / "package.json").read_text())
+    for name in ("README.md", "README.zh-CN.md"):
+        assert name in manifest["files"]
+        guide = (plugin / name).read_text(encoding="utf-8")
+        assert "install dsh --runtime-only" in guide
+        assert "add antafucontext-dsh-plugin@beta" in guide
+
+
+def test_dsh_manifests_do_not_gate_the_host_version(dsh_plugin_package):
+    root = Path(__file__).resolve().parents[1]
+    plugin = dsh_plugin_package
+    manifest = json.loads((plugin / "package.json").read_text())
+    assert "dsh" not in manifest.get("engines", {})
+    assert not any(name.startswith("@deepseek-ai/dsh") for name in manifest.get("peerDependencies", {}))
     workspace = "src/afu_host_integrations/dsh"
-    peers = json.loads((root / workspace / "package.json").read_text())["peerDependencies"]
+    adapter = json.loads((root / workspace / "package.json").read_text())
+    assert "dsh" not in adapter.get("engines", {})
+    peers = adapter["peerDependencies"]
     assert json.loads((root / "package-lock.json").read_text())["packages"][workspace]["peerDependencies"] == peers
     for package in ("agent", "compaction", "compaction-basic", "llm"):
-        assert peers["@deepseek-ai/dsh-" + package] == expected
+        assert peers["@deepseek-ai/dsh-" + package] == "*"
 
 
 def test_pi_settings_entry_only_when_discovery_skips_it(tmp_path):
