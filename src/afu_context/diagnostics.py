@@ -134,7 +134,7 @@ def build_info():
     try:
         v = version("afu-context-local")
     except PackageNotFoundError:
-        v = "0.1.2-beta"
+        v = "0.1.4-beta"
     root = Path(os.environ.get("AFU_INSTALL_ROOT", Path(__file__).resolve().parents[2]))
     try:
         manifest = root / "release.json"

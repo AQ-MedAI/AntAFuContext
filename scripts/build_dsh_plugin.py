@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ("cordis.patch.yml", "provider.mjs", "presets.mjs", "commands.mjs")
+FILES = ("cordis.patch.yml", "provider.mjs", "presets.mjs", "commands.mjs", "README.md", "README.zh-CN.md")
 
 
 def main():
@@ -26,9 +26,7 @@ def main():
         "version": version,
         "type": "module",
         "license": "Apache-2.0",
-        "description": "AntAFuContext compaction for DeepSeek Harness 0.2.2 and 0.3.x",
-        # DSH evaluates this with includePrerelease, so exclude the next alpha too.
-        "engines": {"dsh": ">=0.2.2-rc.1 <0.2.3-0 || >=0.3.0-rc.1 <0.4.0-0"},
+        "description": "AntAFuContext compaction for DeepSeek Harness",
         "files": [*FILES, "LICENSE"],
         "dsh": {"bundle": {"patch": "./cordis.patch.yml"}},
         # A new scoped package is private (paid) unless published as public.

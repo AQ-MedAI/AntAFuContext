@@ -11,7 +11,7 @@
 <p align="center"><sub>后台增量压缩 · 保留最近的消息和工具结果 · 沿用当前对话模型</sub></p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/antafucontext/v/0.1.2-beta"><img src="https://img.shields.io/npm/v/antafucontext/beta" alt="npm 版本"></a>
+  <a href="https://www.npmjs.com/package/antafucontext/v/0.1.4-beta"><img src="https://img.shields.io/npm/v/antafucontext/beta" alt="npm 版本"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Apache License 2.0"></a>
   <a href="docs/architecture.md"><img src="https://img.shields.io/badge/docs-architecture-333" alt="架构文档"></a>
 </p>
@@ -36,7 +36,7 @@ AntAFuContext 为 Claude Code、Codex CLI、Pi 和 DeepSeek Harness（DSH）等 
 
 更多 Agent 支持（Hermes Agent、OpenCode、Muse Code、Qoder 等）持续更新中。
 
-当前 npm 测试版为 **0.1.2-beta**。 [更新日志](CHANGELOG.md)
+**0.1.4-beta** 新增对 DSH `0.4.0-rc.1` 的支持，修复临时启动时 AFU 命令不可用的问题。[更新日志](CHANGELOG.md)
 
 <a id="results"></a>
 
@@ -65,15 +65,30 @@ AntAFuContext 为 Claude Code、Codex CLI、Pi 和 DeepSeek Harness（DSH）等 
 | <a id="afu-claude"></a>Claude Code | macOS / Linux | `npx antafucontext@beta install claude` | `claude` |  |
 | <a id="afu-codex"></a>Codex CLI | macOS / Linux | `npx antafucontext@beta install codex` | `codex` |  |
 | <a id="afu-pi"></a>Pi | macOS / Linux | `npx antafucontext@beta install pi` | `pi` | 0.84.4、1.5.0 |
-| <a id="afu-dsh"></a>DSH | macOS / Linux | **直接安装**<br>`npx antafucontext@beta install dsh --profile YOUR_PROFILE`<br>**或使用 DSH 插件命令，依次执行**<br>① `npx antafucontext@beta install dsh --runtime-only`<br>② `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 / 0.3.0-rc.5 |
+| <a id="afu-dsh"></a>DSH | macOS / Linux | `npx antafucontext@beta install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 / 0.3.0-rc.5 / 0.4.0-rc.1 |
 | Codex CLI | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install codex` | `codex` | 待实机验证 |
 | Pi | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install pi` | `pi` | 待实机验证 |
 | DSH | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 待实机验证 |
 
 - **macOS / Linux**：支持 Apple Silicon Mac 和 x64 Linux。安装后新开会话即可。
-- **Windows¹**：当前为预览版，尚未完成实机测试。正式版将支持 Codex CLI、Pi 和 DSH。
-- **DSH**：支持 **0.2.2 和 0.3.x**。版本不匹配时，安装器会提示升级命令并保留现有配置。
+- **Windows¹** · 本版的 Codex CLI、Pi 和 DSH 接入仅供预览，尚未完成实机测试。
+- **DSH** · 把 `YOUR_PROFILE` 换成实际使用的配置名，例如 `headless` 或 `web`。DSH 0.4.0-rc.1 需要 Node.js `^24.22.3 || >=26.13.1`。AFU 启动时检查压缩接口，缺少必要接口时提示并保留 DSH 原生压缩。上表仅列出实测版本。
 - **安装说明**：平台验证范围、版本与镜像、重启后的启动方式、Pi / DSH 参数和已知问题，见[安装指南](docs/install-notes.zh-CN.md)。
+
+### DSH 独立插件
+
+同一个 profile 只选一种安装方式。如果用 DSH 管理[独立插件](https://www.npmjs.com/package/antafucontext-dsh-plugin/v/0.1.4-beta)，请跳过表中的 DSH 安装命令，依次运行以下两条命令。
+
+```sh
+npx antafucontext@beta install dsh --runtime-only
+dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta
+```
+
+### 从旧版升级
+
+1. 运行 `afuctx update` 升级所有已接入的宿主。若找不到 `afuctx`，可用 `npx antafucontext@beta update`。
+2. **仅限 DSH 独立插件**。上一步只更新插件依赖的 AFU 运行时。请为每个使用插件的 profile 重新执行上面的 `dsh plugin` 命令。
+3. 重启宿主，新开会话。用 `afuctx status --brief` 查看版本。
 
 <details>
 <summary>从源码安装</summary>
@@ -125,7 +140,7 @@ afuctx install claude
 | `afuctx update` | 一次升级所有已装宿主 |
 | `afuctx upgrade <宿主>` | 只升级一个宿主 |
 | `afuctx remove <宿主>` | 卸载并恢复宿主配置 |
-| `afuctx remove dsh --profile <名称>` | 只移除一个 DSH profile；省略 profile 会移除全部 DSH profile。 |
+| `afuctx remove dsh --profile <名称>` | 从指定的 profile 移除直接安装的 AFU。 |
 | **DSH 插件安装（依次执行）** | |
 | `afuctx install dsh --runtime-only` | 准备 AFU 运行时。 |
 | `dsh plugin --profile <名称> add antafucontext-dsh-plugin@beta` | 将插件添加到指定 profile。 |

@@ -61,16 +61,39 @@ test('plugin keeps the host with private metadata and distinguishes adapter erro
   assert.match(run().stderr, /adapter load failed/);
 });
 
-test('empty host version falls back without replacing the host API', async t => {
+function hostApi(t, version) {
   const previous = globalThis.__afuDshHost;
   t.after(() => { globalThis.__afuDshHost = previous; });
-  class Engine {}
-  globalThis.__afuDshHost = {version:'', BasicCompactionEngine:Engine,
-    BlockAssembler:class {}, createUserMessage:() => ({})};
-  const mod = await import('../src/afu_host_integrations/dsh/dist/index.js?empty-version');
-  assert.equal(Object.getPrototypeOf(mod.CompactDshEngine), Engine);
-  assert.equal(mod.dshMessagesToRequest([], 's').metadata.runtime_version, '0.2.2-rc.1');
-});
+  class Engine { compactIfNeeded() {} compactRegion() {} summarize() {} }
+  globalThis.__afuDshHost = {version, BasicCompactionEngine:Engine,
+    BlockAssembler:class { push() {} blocks() {} }, createUserMessage:() => ({})};
+  return Engine;
+}
+
+for (const version of ['', '0.4.0-rc.1', '1.2.3', 'custom-build']) {
+  test('compaction uses the host API with version ' + (version || 'unknown'), async t => {
+    const Engine = hostApi(t, version);
+    const mod = await import('../src/afu_host_integrations/dsh/dist/index.js?version=' + version);
+    assert.equal(mod.default, mod.CompactDshEngine);
+    assert.equal(Object.getPrototypeOf(mod.default), Engine);
+    assert.equal(mod.dshMessagesToRequest([], 's').metadata.runtime_version, version || 'unknown');
+  });
+}
+
+for (const [module, hook] of [
+  ['BasicCompactionEngine', 'compactIfNeeded'],
+  ['BasicCompactionEngine', 'compactRegion'],
+  ['BasicCompactionEngine', 'summarize'],
+  ['BlockAssembler', 'push'],
+  ['BlockAssembler', 'blocks'],
+]) {
+  test('host without ' + hook + ' keeps its native engine even on a tested release', async t => {
+    const Engine = hostApi(t, '0.4.0-rc.1');
+    delete globalThis.__afuDshHost[module].prototype[hook];
+    const mod = await import('../src/afu_host_integrations/dsh/dist/index.js?hook=' + hook);
+    assert.equal(mod.default, Engine);
+  });
+}
 
 for (const missing of ['BasicCompactionEngine', 'BlockAssembler', 'createUserMessage']) {
   test('adapter falls back as a unit without ' + missing, async t => {
@@ -80,6 +103,7 @@ for (const missing of ['BasicCompactionEngine', 'BlockAssembler', 'createUserMes
     globalThis.__afuDshHost = {version:'0.3.0', BasicCompactionEngine:class {},
       BlockAssembler:unexpected, createUserMessage:unexpected, [missing]:undefined};
     const mod = await import('../src/afu_host_integrations/dsh/dist/index.js?missing=' + missing);
+    assert.equal(mod.default, globalThis.__afuDshHost.BasicCompactionEngine ?? mod.CompactDshEngine);
     assert.equal(Object.getPrototypeOf(mod.CompactDshEngine), BasicCompactionEngine);
     assert.equal(mod.dshMessagesToRequest([], 's').metadata.runtime_version, '0.2.2-rc.1');
     const ctx = {llm:{

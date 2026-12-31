@@ -95,8 +95,20 @@ def test_direct_provider_uses_current_cli_then_install_path(profile, moved):
     provider = Path(record["bundle"]) / "provider.mjs"
     binary = fake_cli(manifest.parent / "current", "current")
     if not moved:
-        # Simulate an incomplete runtime without resolving ancestor node_modules.
-        (binary.parent / "node_modules/@deepseek-ai/dsh-llm/main.mjs").write_text("throw Error('unavailable')")
+        # A wrapper without a resolvable engine still needs the install path.
+        (binary.parent / "node_modules/@deepseek-ai/dsh-compaction-basic/main.mjs").write_text("throw Error('unavailable')")
     result = subprocess.check_output(["node", binary, provider.as_uri()], text=True)
     expected = "current" if moved else "installed"
     assert result.strip() == ",".join([expected] * 3)
+
+
+def test_direct_provider_keeps_running_engine_when_llm_is_missing(profile):
+    _, manifest, install = profile
+    provider = Path(install()["bundle"]) / "provider.mjs"
+    binary = fake_cli(manifest.parent / "current", "current")
+    (binary.parent / "node_modules/@deepseek-ai/dsh-llm/main.mjs").unlink()
+    (manifest.parent / "adapter.mjs").write_text(
+        "const host = globalThis.__afuDshHost;"
+        "export default [host.BasicCompactionEngine(), typeof host.BlockAssembler].join(',');")
+    result = subprocess.check_output(["node", binary, provider.as_uri()], text=True)
+    assert result.strip() == "current,undefined"

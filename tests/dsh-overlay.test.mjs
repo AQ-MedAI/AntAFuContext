@@ -38,7 +38,8 @@ test('the overlay CLI shims a source adapter onto the host engine, and leaves an
  const {join}=await import('node:path');
  const {tmpdir}=await import('node:os');
  const {dump}=await import('js-yaml');
- const script=new URL('../scripts/dsh-overlay.mjs',import.meta.url).pathname;
+ const {fileURLToPath}=await import('node:url');
+ const script=fileURLToPath(new URL('../scripts/dsh-overlay.mjs',import.meta.url));
  const host=realpathSync(process.execPath);  // any real file: createRequire only needs a path
  const tree=dump([basic]);
  const dir=mkdtempSync(join(tmpdir(),'afu-overlay-'));

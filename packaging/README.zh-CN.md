@@ -1,6 +1,6 @@
 # AntAFuContext · 本地异步上下文压缩
 
-[English](https://unpkg.com/antafucontext@0.1.2-beta/README.md) · **简体中文** · [npm](https://www.npmjs.com/package/antafucontext/v/0.1.2-beta) · [一键安装](#install) · [评测效果](#results) · [Web 面板](#dashboard)
+[English](https://unpkg.com/antafucontext@0.1.4-beta/README.md) · **简体中文** · [npm](https://www.npmjs.com/package/antafucontext/v/0.1.4-beta) · [一键安装](#install) · [评测效果](#results) · [Web 面板](#dashboard)
 
 长对话里，同一段工具输出可能随每次请求反复发送。AFU 用宿主当前的模型在后台整理已经结束的对话。摘要就绪后，下一次合适的请求可以用摘要替换旧历史，同时保留之后发生的工具调用和新消息。
 
@@ -16,27 +16,42 @@
 
 ## 快速开始
 
-npm 上的 beta 版本为 **0.1.2-beta**。 [更新日志](https://unpkg.com/antafucontext@0.1.2-beta/CHANGELOG.md)
+**0.1.4-beta** 新增对 DSH `0.4.0-rc.1` 的支持，修复临时启动时 AFU 命令不可用的问题。[更新日志](https://unpkg.com/antafucontext@0.1.4-beta/CHANGELOG.md)
 
-先安装并登录要使用的宿主，准备 npm、Node.js **22.19+（22.x）或 24+** 和 Python **3.11+**（需在 `PATH` 中）。选一行，在终端执行安装命令（第一次 npx 会问一次是否安装，回车确认即可），然后用最后一列的命令启动。装好后，再加别的宿主、升级、卸载都用 `afuctx`，见[命令](#commands)。
+先安装并登录要使用的宿主，准备 npm、Node.js **22.19+（22.x）或 24+** 和 Python **3.11+**（需在 `PATH` 中）。选一行，在终端执行安装命令（第一次 npx 会问一次是否安装，回车确认即可），然后按“安装后启动”一列的命令启动。装好后，再加别的宿主、升级、卸载都用 `afuctx`，见[命令](#commands)。
 
 | 宿主 | 系统 | 一键安装 | 安装后启动 | 实测版本 |
 | --- | --- | --- | --- | --- |
 | <a id="afu-claude"></a>Claude Code | macOS / Linux | `npx antafucontext@beta install claude` | `claude` | 2.1.293 |
 | <a id="afu-codex"></a>Codex CLI | macOS / Linux | `npx antafucontext@beta install codex` | `codex` | 0.153.4 |
 | <a id="afu-pi"></a>Pi | macOS / Linux | `npx antafucontext@beta install pi` | `pi` | 0.84.4、1.5.0 |
-| <a id="afu-dsh"></a>DSH | macOS / Linux | `npx antafucontext@beta install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 / 0.3.0-rc.5 |
-| Codex CLI | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install codex` | `codex` | 预览，未实测，下一版本正式提供 |
-| Pi | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install pi` | `pi` | 预览，未实测，下一版本正式提供 |
-| DSH | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 预览，未实测，下一版本正式提供 |
+| <a id="afu-dsh"></a>DSH | macOS / Linux | `npx antafucontext@beta install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 / 0.3.0-rc.5 / 0.4.0-rc.1 |
+| Codex CLI | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install codex` | `codex` | 待实机验证 |
+| Pi | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install pi` | `pi` | 待实机验证 |
+| DSH | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 待实机验证 |
 
 支持 macOS（Apple Silicon）和 x64 Linux；安装后新开会话即可。
 
-DSH 支持 **0.2.2 和 0.3.x**。请把 `YOUR_PROFILE` 换成使用的 profile，例如 `headless` 或 `web`。
+把 `YOUR_PROFILE` 换成实际使用的配置名，例如 `headless` 或 `web`。DSH 0.4.0-rc.1 需要 Node.js `^24.22.3 || >=26.13.1`。AFU 启动时检查压缩接口，缺少必要接口时提示并保留 DSH 原生压缩。上表仅列出实测版本。
 
-¹ Windows：Codex CLI、Pi、DSH 已实现，但尚未在 Windows 实机测试，本版本仅供预览，下一版本正式提供。请在 PowerShell 中执行，命令里的 `npx.cmd` 和包名两侧的双引号都不能省。Claude Code 暂不支持 Windows。
+¹ Windows：Codex CLI、Pi、DSH 已实现，但尚未在 Windows 实机测试，本版本仅供预览。请在 PowerShell 中执行，命令里的 `npx.cmd` 和包名两侧的双引号都不能省。Claude Code 暂不支持 Windows。
 
-验证范围、版本与镜像、重启后的启动方式、Pi / DSH 参数和已知问题见 [安装说明](https://unpkg.com/antafucontext@0.1.2-beta/docs/install-notes.zh-CN.md)。
+验证范围、版本与镜像、重启后的启动方式、Pi / DSH 参数和已知问题见 [安装说明](https://unpkg.com/antafucontext@0.1.4-beta/docs/install-notes.zh-CN.md)。
+
+### DSH 独立插件
+
+同一个 profile 只选一种安装方式。如果用 DSH 管理[独立插件](https://www.npmjs.com/package/antafucontext-dsh-plugin/v/0.1.4-beta)，请跳过表中的 DSH 安装命令，依次运行以下两条命令。
+
+```sh
+npx antafucontext@beta install dsh --runtime-only
+dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta
+```
+
+### 从旧版升级
+
+1. 运行 `afuctx update` 升级所有已接入的宿主。若找不到 `afuctx`，可用 `npx antafucontext@beta update`。
+2. **仅限 DSH 独立插件**。上一步只更新插件依赖的 AFU 运行时。请为每个使用插件的 profile 重新执行上面的 `dsh plugin` 命令。
+3. 重启宿主，新开会话。用 `afuctx status --brief` 查看版本。
 
 <a id="commands"></a>
 
@@ -46,7 +61,7 @@ DSH 支持 **0.2.2 和 0.3.x**。请把 `YOUR_PROFILE` 换成使用的 profile�
 
 查看最近会话请运行 `npx antafucontext@beta status --brief`。 Windows PowerShell 下使用 `npx.cmd "antafucontext@beta" status --brief`。
 
-下面的"宿主"是 `claude`、`codex`、`pi` 或 `dsh`；DSH 都要加 `--profile 名称`。
+下面的"宿主"是 `claude`、`codex`、`pi` 或 `dsh`；直接安装 DSH 时加 `--profile 名称`。
 
 ### 安装、升级、卸载
 
@@ -124,11 +139,11 @@ AFU 连续几次连不上模型服务时，会自动重新查找并验证一条�
 
 **回答准确率**　启用 AFU 插件后，Claude Code 从 40% 升至 46%，Codex 从 43% 升至 44%，Pi 保持 35%，DSH 从 30% 降至 28%。
 
-![四个宿主启用和未启用 AFU 插件时的回答准确率](https://unpkg.com/antafucontext@0.1.2-beta/docs/assets/longmemeval-native-afu-accuracy.svg)
+![四个宿主启用和未启用 AFU 插件时的回答准确率](https://unpkg.com/antafucontext@0.1.4-beta/docs/assets/longmemeval-native-afu-accuracy.svg)
 
 **Token 用量**　按成功请求累计，启用 AFU 插件后，相比不启动插件少用 **45.92%–53.91%** 的 Token。Pi 降幅最大，准确率持平。Pi 的用量从约 836.33 亿降至 385.49 亿 Token（图中 1B = 10 亿 Token）。
 
-![四个宿主成功请求的累计 Token 用量](https://unpkg.com/antafucontext@0.1.2-beta/docs/assets/longmemeval-native-afu-tokens.svg)
+![四个宿主成功请求的累计 Token 用量](https://unpkg.com/antafucontext@0.1.4-beta/docs/assets/longmemeval-native-afu-tokens.svg)
 
 <a id="dashboard"></a>
 
@@ -151,9 +166,9 @@ AFU 连续几次连不上模型服务时，会自动重新查找并验证一条�
 - **会话详情**：上下文在每次压缩后的回落、每次压缩的耗时和节省量，以及缓存命中率。宿主把一个对话分成多段时（子代理、起标题请求、宿主自己压缩后），这里会列出各段。
 - **运行状态**：接入情况、版本和异常记录。
 
-每次压缩分三步记录：**请求已接入 → 摘要已生成 → 摘要已应用**。Claude Code 和 Codex 的“已应用”表示替换历史后的请求已收到完整成功响应；Pi 表示已有模型请求用摘要替换了它覆盖的历史；DSH 表示宿主已把摘要写入会话历史。摘要在后台生成，不影响对话。模型未返回的缓存用量显示为未知；节省量按模型服务对未压缩请求报告的实际 token 数校准，与费用一样都是估算，不是供应商账单。需要估算费用时，可按会话提供输入、输出和缓存单价，见[面板与费用](https://unpkg.com/antafucontext@0.1.2-beta/docs/local-dashboard.zh-CN.md)。
+每次压缩分三步记录：**请求已接入 → 摘要已生成 → 摘要已应用**。Claude Code 和 Codex 的“已应用”表示替换历史后的请求已收到完整成功响应；Pi 表示已有模型请求用摘要替换了它覆盖的历史；DSH 表示宿主已把摘要写入会话历史。摘要在后台生成，不影响对话。模型未返回的缓存用量显示为未知；节省量按模型服务对未压缩请求报告的实际 token 数校准，与费用一样都是估算，不是供应商账单。需要估算费用时，可按会话提供输入、输出和缓存单价，见[面板与费用](https://unpkg.com/antafucontext@0.1.4-beta/docs/local-dashboard.zh-CN.md)。
 
-![AFU 本地面板的总览页（暗色）](https://unpkg.com/antafucontext@0.1.2-beta/docs/assets/dashboard-overview.jpg)
+![AFU 本地面板的总览页（暗色）](https://unpkg.com/antafucontext@0.1.4-beta/docs/assets/dashboard-overview.jpg)
 
 *截图为演示数据。*
 

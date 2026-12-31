@@ -4,7 +4,9 @@ import {createRequire} from 'node:module';
 import {homedir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {BasicCompactionEngine} from '@deepseek-ai/dsh-compaction-basic';
+import * as basic from '@deepseek-ai/dsh-compaction-basic';
+
+const BasicCompactionEngine = basic.BasicCompactionEngine ?? basic.default;
 
 export function runtimeRecord(env=process.env) {
   const state=env.AFU_STATE_DIR ?? join(homedir(),'.local/share/afu-context');

@@ -95,50 +95,14 @@ def write_owned(file, content, marker):
     fs.atomic(file, content)
 
 
-# Host releases AFU is built and tested against. Older releases lack hooks the
-# adapters need (Pi below 0.84.3: agent_settled / session_compact_failed /
-# buildContextEntries; DSH 0.1.x: a different session format).
+# Pi needs agent_settled, session_compact_failed and buildContextEntries.
+# DSH selects its compaction provider by host capabilities at runtime.
 SUPPORTED = {
     "pi": {"package": "@earendil-works/pi-coding-agent", "ranges": [((0, 84, 3), (2, 0, 0))],
            "range": ">=0.84.3 <2", "upgrade": "npm install -g @earendil-works/pi-coding-agent"},
-    "dsh": {"package": "@deepseek-ai/dsh",
-            "range": ">=0.2.2-rc.1 <0.2.3-0 || >=0.3.0-rc.1 <0.4.0-0",
-            "upgrade": "npm install -g @deepseek-ai/dsh@0.3.0-rc.5"},
+    "dsh": {"package": "@deepseek-ai/dsh"},
 }
 LEGACY_PI_PACKAGE = "@mariozechner/pi-coding-agent"
-
-
-def semver_key(version):
-    """SemVer 2.0 precedence. Build metadata is validated but ignored."""
-    if not isinstance(version, str):
-        return None
-    match = re.fullmatch(
-        r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
-        r"(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?"
-        r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?", version)
-    if not match:
-        return None
-    major, minor, patch, pre = match.groups()
-    identifiers = []
-    for part in pre.split(".") if pre else ():
-        if part.isdigit():
-            if len(part) > 1 and part.startswith("0"):
-                return None
-            identifiers.append((0, len(part), part))
-        else:
-            identifiers.append((1, part))
-    return tuple((len(n), n) for n in (major, minor, patch)), pre is None, identifiers
-
-
-def supported_dsh(version):
-    current = semver_key(version)
-    if current is None:
-        return False
-    for interval in SUPPORTED["dsh"]["range"].split(" || "):
-        lower, upper = interval.split()
-        if semver_key(lower.removeprefix(">=")) <= current < semver_key(upper.removeprefix("<")):
-            return True
-    return False
 
 
 def _version_tuple(text):
@@ -167,7 +131,7 @@ def host_package(host):
 
 
 def check_host_version(host):
-    """Refuse an unsupported host before anything is written. Returns the version."""
+    """Enforce the Pi minimum API range. DSH versions are diagnostic only."""
     if os.environ.get("AFU_SKIP_HOST_VERSION_CHECK") == "1":
         return None
     spec = SUPPORTED[host]
@@ -175,15 +139,14 @@ def check_host_version(host):
     if name is None:
         # Not an npm install AFU can read (a custom build or wrapper): no claim.
         return None
+    if host == "dsh":
+        return version if name == spec["package"] and isinstance(version, str) else None
     if name == LEGACY_PI_PACKAGE:
         raise ValueError(
             f"Pi {version} ({name}) is not supported; AFU needs {spec['package']} {spec['range']}. "
             f"Upgrade with: npm uninstall -g {LEGACY_PI_PACKAGE} && {spec['upgrade']}")
-    if host == "dsh":
-        supported = supported_dsh(version)
-    else:
-        current = _version_tuple(version)
-        supported = current is not None and any(low <= current < high for low, high in spec["ranges"])
+    current = _version_tuple(version)
+    supported = current is not None and any(low <= current < high for low, high in spec["ranges"])
     if not supported:
         raise ValueError(
             f"{host} {version} is not supported; AFU needs {spec['package']} {spec['range']}. "

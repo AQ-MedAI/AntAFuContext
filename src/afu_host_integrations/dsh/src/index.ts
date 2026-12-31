@@ -30,8 +30,8 @@ import {
  * module (written at install time) resolves them from the host and publishes
  * them here before importing this adapter: the session format belongs to the
  * host release (DSH 0.2 rejects commits built by the 0.1 engine), so AFU must
- * extend the engine the host itself ships. Without them (explicit launcher,
- * tests) the bundled packages are used.
+ * extend the engine the host itself ships. Without a resolved host (e.g.
+ * unit tests) the bundled packages are used.
  */
 interface DshHostModules {
   version?: string;
@@ -40,20 +40,22 @@ interface DshHostModules {
   createUserMessage?: typeof bundledCreateUserMessage;
 }
 const host = (globalThis as { __afuDshHost?: DshHostModules }).__afuDshHost;
-const hostModules = typeof host?.BasicCompactionEngine === "function"
+const nativeModules = typeof host?.BasicCompactionEngine === "function"
+  && host.BasicCompactionEngine.prototype != null
   && typeof host.BlockAssembler === "function" && typeof host.createUserMessage === "function"
   ? {
-      version: host.version,
+      version: host.version || "unknown",
       BasicCompactionEngine: host.BasicCompactionEngine,
       BlockAssembler: host.BlockAssembler,
       createUserMessage: host.createUserMessage,
     }
-  : {
-      version: undefined,
-      BasicCompactionEngine: BundledBasicCompactionEngine,
-      BlockAssembler: BundledBlockAssembler,
-      createUserMessage: bundledCreateUserMessage,
-    };
+  : undefined;
+const hostModules = nativeModules ?? {
+  version: "0.2.2-rc.1",
+  BasicCompactionEngine: BundledBasicCompactionEngine,
+  BlockAssembler: BundledBlockAssembler,
+  createUserMessage: bundledCreateUserMessage,
+};
 const { BasicCompactionEngine, BlockAssembler, createUserMessage } = hostModules;
 
 type DshSession = Agent["session"];
@@ -483,7 +485,7 @@ export function dshMessagesToRequest(
         preserve_atomic_units: true,
         loss_tolerance: "low",
       },
-      runtime_version: hostModules.version || "0.2.2-rc.1",
+      runtime_version: hostModules.version,
       query_aware: false,
       host_owns_compaction_transaction: true,
     },
@@ -678,4 +680,19 @@ function toolCallGroups(messages: readonly Message[]): {
   return { calls, messageGroups };
 }
 
-export default CompactDshEngine;
+/** Keep the host's own provider if its compaction contract has changed. */
+function dshProvider() {
+  const native = host?.BasicCompactionEngine;
+  if (typeof native !== "function") return CompactDshEngine;
+  const hasMethods = (prototype: object | undefined, names: string[]) =>
+    prototype != null && names.every(name => typeof Reflect.get(prototype, name) === "function");
+  if (nativeModules
+    && hasMethods(native.prototype, ["compactIfNeeded", "compactRegion", "summarize"])
+    && hasMethods(nativeModules.BlockAssembler.prototype, ["push", "blocks"])) {
+    return CompactDshEngine;
+  }
+  process.stderr.write("AFU: required DSH hooks unavailable, using native compaction.\n");
+  return native;
+}
+
+export default dshProvider();

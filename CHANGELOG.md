@@ -1,5 +1,27 @@
 # AntAFuContext · Changelog / 更新日志
 
+## 0.1.4-beta
+
+### Changed
+
+- **DSH** — Removed DSH version restrictions from the installer and plugins. AFU checks the compaction API at startup and keeps the native engine if required hooks are missing. Fixed missing AFU commands on `0.4.0-rc.1`.
+- **Upgrade** — Run `afuctx update`. If you installed the standalone plugin, also run `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta` and restart DSH.
+
+### 变更
+
+- **DSH** — 安装器和插件取消 DSH 版本限制。启动时检查压缩接口，缺少必要接口时保留原生压缩。修复 `0.4.0-rc.1` 临时启动时 AFU 命令被禁用的问题。
+- **升级** — 运行 `afuctx update`。使用独立插件时，还需执行 `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta` 并重启 DSH。
+
+## 0.1.3-beta
+
+### Added
+
+- **DSH** — Added support for DSH 0.3.x while retaining compatibility with 0.2.2. Both the installer and the standalone plugin check the host version. Compaction uses the running DSH instance.
+
+### 新增
+
+- **DSH** — 新增对 DSH 0.3.x 的支持，继续兼容 0.2.2。安装器和独立插件均会检查宿主版本，压缩时使用当前运行的 DSH 实例。
+
 ## 0.1.2-beta
 
 ### Fixed

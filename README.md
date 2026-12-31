@@ -11,7 +11,7 @@
 <p align="center"><sub>Incremental background summaries · Recent messages and tool results preserved · Uses your current model</sub></p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/antafucontext/v/0.1.2-beta"><img src="https://img.shields.io/npm/v/antafucontext/beta" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/antafucontext/v/0.1.4-beta"><img src="https://img.shields.io/npm/v/antafucontext/beta" alt="npm version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Apache License 2.0"></a>
   <a href="docs/architecture.md"><img src="https://img.shields.io/badge/docs-architecture-333" alt="Architecture guide"></a>
 </p>
@@ -36,7 +36,7 @@ AntAFuContext adds asynchronous conversation compaction to Claude Code, Codex CL
 
 Support for more agents (Hermes Agent, OpenCode, Muse Code, Qoder, etc.) is coming soon.
 
-The current npm beta release is **0.1.2-beta**. [Changelog](CHANGELOG.md)
+**0.1.4-beta** supports DSH `0.4.0-rc.1` and restores AFU commands when launching DSH through AFU. [Changelog](CHANGELOG.md)
 
 <a id="results"></a>
 
@@ -65,15 +65,30 @@ Start with a working host that can already send a message, plus npm, Node.js **2
 | <a id="afu-claude"></a>Claude Code | macOS / Linux | `npx antafucontext@beta install claude` | `claude` |  |
 | <a id="afu-codex"></a>Codex CLI | macOS / Linux | `npx antafucontext@beta install codex` | `codex` |  |
 | <a id="afu-pi"></a>Pi | macOS / Linux | `npx antafucontext@beta install pi` | `pi` | 0.84.4, 1.5.0 |
-| <a id="afu-dsh"></a>DSH | macOS / Linux | **Direct install**<br>`npx antafucontext@beta install dsh --profile YOUR_PROFILE`<br>**Or use the DSH plugin manager, in order**<br>① `npx antafucontext@beta install dsh --runtime-only`<br>② `dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 / 0.3.0-rc.5 |
+| <a id="afu-dsh"></a>DSH | macOS / Linux | `npx antafucontext@beta install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | 0.2.2-rc.1 / 0.3.0-rc.5 / 0.4.0-rc.1 |
 | Codex CLI | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install codex` | `codex` | Awaiting hardware testing |
 | Pi | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install pi` | `pi` | Awaiting hardware testing |
 | DSH | Windows 10/11¹ | `npx.cmd "antafucontext@beta" install dsh --profile YOUR_PROFILE` | `dsh --profile YOUR_PROFILE` | Awaiting hardware testing |
 
 - **macOS / Linux**: Supports Apple Silicon Macs and x64 Linux. Start a new session after installation.
-- **Windows¹**: Available in preview and awaiting testing on Windows hardware. The stable release will support Codex CLI, Pi and DSH.
-- **DSH**: Supports **0.2.2 and 0.3.x**. On a version mismatch, the installer prints the upgrade command and preserves your configuration.
+- **Windows¹** · Codex CLI, Pi and DSH are in preview for this release and await testing on Windows hardware.
+- **DSH** · Replace `YOUR_PROFILE` with your profile name, such as `headless` or `web`. DSH 0.4.0-rc.1 requires Node.js `^24.22.3 || >=26.13.1`. AFU checks the compaction API at startup and warns you if it needs to keep native compaction. The table lists tested versions only.
 - **Installation notes**: See the [installation guide](docs/install-notes.md) for platform validation, versions, registries, startup after reboot, Pi and DSH options, and known issues.
+
+### Standalone DSH plugin
+
+Choose one installation method per profile. To use the [standalone plugin](https://www.npmjs.com/package/antafucontext-dsh-plugin/v/0.1.4-beta), skip the DSH install command in the table and run both commands below.
+
+```sh
+npx antafucontext@beta install dsh --runtime-only
+dsh plugin --profile YOUR_PROFILE add antafucontext-dsh-plugin@beta
+```
+
+### Upgrade from an earlier release
+
+1. Run `afuctx update` to update all installed integrations. If `afuctx` is unavailable, run `npx antafucontext@beta update`.
+2. **Standalone DSH plugin only**. The first step updates the AFU runtime. Run the `dsh plugin` command above again for each profile that uses the plugin.
+3. Restart the host and start a new session. Check the installed versions with `afuctx status --brief`.
 
 <details>
 <summary>Install from source</summary>
@@ -125,7 +140,7 @@ For your first installation, see [Quick start](#install). After installation, ru
 | `afuctx update` | Update all installed hosts. |
 | `afuctx upgrade <host>` | Upgrade a single host. |
 | `afuctx remove <host>` | Remove the integration and restore the host configuration. |
-| `afuctx remove dsh --profile <name>` | Remove one DSH profile. Omitting the profile removes all DSH profiles. |
+| `afuctx remove dsh --profile <name>` | Remove a direct AFU installation from the specified DSH profile. |
 | **Install through DSH's plugin manager (run in order)** | |
 | `afuctx install dsh --runtime-only` | Prepare the AFU runtime. |
 | `dsh plugin --profile <name> add antafucontext-dsh-plugin@beta` | Add the plugin to the named profile. |
